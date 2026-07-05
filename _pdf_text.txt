@@ -1,0 +1,4850 @@
+FINANCIAL CONTAGION MONITOR
+v2
+MASTER ARCHITECTURE & IMPLEMENTATION PLAN
+33 REAL INDIAN BANKS · 2015–2024 · 1,205,490 ROWS
+GNN + MONTE CARLO + EXPLAINABLE AI + EARLY WARNING SYSTEM
+3D LIVE NETWORK + DUAL-MODE DASHBOARD + REAL-TIME STOCKS
+MULTI-USER ROLE SYSTEM + SHARED LIVE ALERTS + LLM REPORTS
+Institution: M.S. Ramaiah Institute of Technology, Bengaluru
+Department: Artificial Intelligence & Machine Learning
+Course Code: AIP67
+Project Type: National-Level Mini Project
+Academic Year: 2025 – 2026 (Semester 6)
+Document Version: v4.0 — FINAL MASTER PLAN
+Date: May 2026
+Classification: CONFIDENTIAL — TEAM USE ONLY
+USN
+Name
+Primary Role
+Status
+1MS23AI027
+Kushagra Bhatt
+Graph + Data + Security + Replay
+CRITICAL PATH
+1MS23AI020
+Dhruv Narwat
+Contagion Simulation + Labels
+Blocked by P1
+1MS23AI011
+Ayush Jain
+Monte Carlo + SRI Metrics
+Blocked by P2
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 2
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+1MS23AI067
+Taushik Reddy G
+GNN + 3D Dash + LLM + EWS + Alerts
+Integrates All
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 3
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+TABLE OF CONTENTS
+PART I PROJECT OVERVIEW & SYSTEM PHILOSOPHY
+Section 1 Project Identity & Core Specifications
+Section 2 Architecture Philosophy & Design Principles
+Section 3 Technology Stack — Complete Inventory
+PART II DATA ARCHITECTURE
+Section 4 CSV Data Files — Schema & Validation
+Section 5 28-Column Feature Reference
+Section 6 9 Real Indian Financial Crises — Injection Logic
+Section 7 33 Banks — Full Classification & NSE Tickers
+Section 8 Live Market Data via yfinance — Complete Design
+Section 9 Dual Mode Architecture — Historical vs Live
+PART III COMPLETE FILE STRUCTURE
+Section 10 Full Directory Tree — 52 Files
+Section 11 Module Dependency Map
+Section 12 Data Flow — End to End
+PART IV ALL FEATURE SPECIFICATIONS
+Section 13 Feature 1 — Calendar Date Jump
+Section 14 Feature 2 — 3D Node Click Chain Highlight
+Section 15 Feature 3 — Shock Simulation Playground
+Section 16 Feature 4 — LLM Report System (Ollama)
+Section 17 Feature 5 — 33-User Role & Password System
+Section 18 Feature 6 — Shared Real-Time Alert Network
+Section 19 Feature 7+8 — Dual Mode + Stock Integration
+Section 20 Feature 9 — Report PDF Export
+Section 21 Feature 10 — Crisis Comparison Mode
+Section 22 Feature 11 — Network Health Splash Screen
+Section 23 Feature 12 — Live Market Status Indicator
+PART V MODULE-BY-MODULE IMPLEMENTATION
+Section 24 main.py — Master Orchestrator
+Section 25 src/data/loader.py — RealDataLoader
+Section 26 src/data/live_loader.py — LiveDataLoader
+Section 27 src/data/cache.py — yfinance Cache
+Section 28 src/graph/builder.py — Graph Construction
+Section 29 src/simulation/contagion.py — ContagionSimulator
+Section 30 src/simulation/montecarlo.py — MonteCarloStressTester
+Section 31 src/gnn/model.py — FinancialGCN
+Section 32 src/gnn/trainer.py — GNN Training Pipeline
+Section 33 src/gnn/explainer.py — GNNBankExplainer
+Section 34 src/replay/engine.py — ReplayEngine
+Section 35 src/ews/detector.py — EarlyWarningDetector
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 4
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 36 src/security/auth.py — 10-Layer Security
+Section 37 src/security/roles.py — Role Enforcement
+Section 38 src/alerts/manager.py — AlertManager
+Section 39 src/reports/generator.py — ReportGenerator
+Section 40 src/reports/llm_client.py — OllamaClient
+Section 41 src/reports/pdf_export.py — PDFExporter
+Section 42 dashboard/app.py — Dash Application
+Section 43 dashboard/layout.py — UI Layout
+Section 44 dashboard/callbacks.py — All Callbacks
+PART VI SECURITY ARCHITECTURE
+Section 45 10-Layer OWASP Security Stack
+Section 46 Role Hierarchy — Superadmin to Subadmin
+Section 47 Complete 35-User Password Manifest
+Section 48 JWT Implementation Details
+Section 49 Alert Routing Security
+PART VII INSTALLATION & ENVIRONMENT SETUP
+Section 50 Prerequisites & System Requirements
+Section 51 Step-by-Step Installation Guide
+Section 52 Ollama Installation & Model Pull
+Section 53 Environment Variables (.env Template)
+Section 54 First Run & Validation
+PART VIII TESTING STRATEGY
+Section 55 Test File Structure — 60+ Tests
+Section 56 Critical Test Cases per Module
+Section 57 Integration Test Scenarios
+PART IX DEMO SCRIPT & PANEL PREPARATION
+Section 58 Pre-Demo Setup Checklist
+Section 59 Complete 15-Minute Demo Narrative
+Section 60 Multi-Screen Alert Demo Setup
+Section 61 Panel Q&A Preparation
+PART X APPENDICES
+Appendix A All 33 NSE/BSE Tickers — Verified
+Appendix B requirements.txt — Complete
+Appendix C Full .gitignore — Complete
+Appendix D Final Submission Checklist — 30 Points
+Appendix E File Format Specs — node_mapping.csv + feature_names.txt
+Appendix F assets/style.css — Critical Sections
+Appendix G tests/conftest.py — Shared Fixtures + MockLiveLoader
+Appendix H Runtime Directory Initialization
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 5
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART I — PROJECT OVERVIEW & SYSTEM
+PHILOSOPHY
+Section 1 — Project Identity & Core Specifications
+Financial Contagion Monitor is a nationally significant, research-grade financial intelligence platform built
+entirely on free and open-source technology. It models systemic risk propagation across 33 real Indian banks using
+a Graph Neural Network trained on 1,205,490 rows of synthetic-but-calibrated financial data spanning 2015 to
+2024. The system integrates real-time NSE/BSE stock feeds, a multi-user role-based access control system, a live
+shared alert network, Monte Carlo stress testing, an explainable AI subsystem, and a dual-mode dashboard that
+switches between historical crisis replay and live market monitoring. The entire project runs locally on a single
+machine with zero cloud dependency and zero cost.
+Parameter
+Value
+Total Data Rows
+1,205,490 (data_part1_800k.csv + data_part2_405k.csv)
+Banks Covered
+33 real Indian banks (5 Core D-SIBs + 28 Periphery)
+Date Range (Historical)
+2015-01-01 to 2024-12-31 (3,653 days)
+Rows per Day
+330 (33 banks x 10 intraday slots of 2.4hr each)
+Feature Columns
+28 per row covering capital, liquidity, credit, market, network metrics
+Crisis Events Injected
+9 real Indian financial crises with exponential decay severity
+GNN Architecture
+FinancialGCN — 14 input features → 64 → 32 → 2 output (safe/vulnerable)
+GNN Target AUC
+>= 0.80 on held-out validation set
+Monte Carlo Runs
+1,000+ runs per stress test, 95% confidence intervals
+Dashboard
+Plotly Dash — localhost:8050 — Black Bloomberg/Palantir theme
+3D Network
+Plotly Scatter3d — floating nodes, colored edges, orbiting camera
+LLM Model
+Ollama llama3.2:3b (8GB RAM) or mistral:7b (16GB RAM) — local CPU
+Stock Data Source
+yfinance — NSE/BSE real-time (market hours) + last close (off hours)
+Security
+10-layer OWASP Top 10 compliant — JWT, bcrypt, rate limiting, audit log
+User Accounts
+35 total: 1 RBI SuperAdmin + 5 Core Admins + 28 Periphery SubAdmins + 1 Demo
+Alert System
+Shared SQLite-backed alert bus — multi-session real-time routing
+Python Version
+3.11.9 (Anaconda environment)
+Total Cost
+ZERO — 100% free open-source stack
+Total Files
+~52 Python/config/test files
+Section 2 — Architecture Philosophy & Design Principles
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 6
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+The system is built on five non-negotiable engineering principles that govern every design decision from data
+loading to dashboard rendering.
+Principle 1: Separation of Concerns
+Every module has exactly one responsibility. The data loader does not know about the GNN. The GNN does not
+know about the dashboard. The alert manager does not know about the contagion simulator. Each module
+communicates through well-defined data contracts — primarily the DayResult object and the BankSnapshot
+namedtuple. This means any module can be replaced, upgraded, or mocked independently without breaking
+others. This is critical for a four-person team working in parallel — Person 1 can deliver graph.pt while Person 4
+works with a mock GNN, and integration is a one-line swap.
+Principle 2: Data Mode Agnosticism
+Every 
+downstream 
+module 
+— 
+ContagionSimulator, 
+MonteCarloStressTester, 
+GNN 
+inference,
+EarlyWarningDetector, ReportGenerator — accepts a DayResult object regardless of whether it came from the
+historical CSV replay or from the live yfinance loader. The DATA_MODE flag in the Dash app switches the source;
+the entire pipeline downstream is identical. This architectural decision means the dual-mode feature requires zero
+changes to 80% of the codebase.
+Principle 3: Security at Every Layer
+Security is not a feature added at the end — it is enforced at every layer. The database enforces role constraints.
+The API endpoints enforce JWT role claims. The Dash callbacks enforce role claims again. The audit log records
+every action with hash-chaining. The alert routing verifies session ownership before delivering any alert. A
+SubAdmin JWT that somehow reaches an Admin endpoint gets a 403 from the server itself, not just a UI
+restriction. This is OWASP-compliant defense in depth.
+Principle 4: Graceful Degradation
+Every external dependency has a fallback. Ollama not running? The report generator falls back to the template
+engine. yfinance rate-limited? The live loader serves cached data with a STALE badge. A bank has no NSE ticker
+data? Its node shows DATA UNAVAILABLE on hover instead of crashing. The replay engine cannot find a date? It
+snaps to the nearest available date with a notification. No component should ever cause an unhandled exception
+visible to the user during a demo.
+Principle 5: Demo-First Engineering
+Every feature is designed with the 15-minute panel demo in mind. The COVID-19 spike is forced to be visible from
+across a room. The three-screen alert cascade demo is the most dramatic 60 seconds of the presentation. The
+LLM report generates in under 30 seconds. The 3D network immediately shows the contagion chain on node click.
+These are not accidents — they are engineering choices that serve the demo narrative.
+Section 3 — Technology Stack — Complete Inventory
+Layer
+Technology
+Version
+Purpose
+Cost
+Data
+pandas
+>=2.0
+CSV loading, merging, date operations
+Free
+Data
+numpy
+>=1.24
+Numerical operations, matrix math
+Free
+Data
+yfinance
+>=0.2.36
+Real-time NSE/BSE stock data
+Free
+Graph ML
+torch
+>=2.0
+PyTorch deep learning framework
+Free
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 7
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Layer
+Technology
+Version
+Purpose
+Cost
+Graph ML
+torch-geometric
+>=2.3
+Graph Neural Network layers (GCN)
+Free
+Graph ML
+scikit-learn
+>=1.3
+AUC scoring, train/test split
+Free
+Stats
+scipy
+>=1.11
+Statistical distributions, CI calculation
+Free
+Dashboard
+dash
+>=2.14
+Web dashboard framework
+Free
+Dashboard
+plotly
+>=5.17
+3D network, charts, visualizations
+Free
+Dashboard
+dash-bootstrap-compo
+nents
+>=1.5
+Layout components
+Free
+LLM
+ollama (app)
+latest
+Local LLM server (system install)
+Free
+LLM
+ollama (python)
+>=0.1.7
+Python client for Ollama API
+Free
+LLM
+llama3.2:3b model
+3B params
+Report generation (8GB RAM)
+Free
+Security
+bcrypt
+>=4.0
+Password hashing
+Free
+Security
+pyjwt
+>=2.8
+JWT token generation/validation
+Free
+Security
+sqlite3
+built-in
+User DB, alerts DB, cache DB
+Free
+Reports
+reportlab
+>=4.0
+PDF export of LLM reports
+Free
+Utilities
+requests
+>=2.31
+HTTP calls to Ollama API
+Free
+Utilities
+python-dotenv
+>=1.0
+.env file loading
+Free
+Dev
+pytest
+>=7.4
+Test runner
+Free
+Dev
+black
+latest
+Code formatter
+Free
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 8
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART II — DATA ARCHITECTURE
+Section 4 — CSV Data Files — Schema & Validation
+The project uses two pre-generated synthetic CSV files that model real Indian bank financial metrics. These files
+are the foundation of the historical replay mode. They must be placed in data/raw/ before running main.py. The
+files are NOT modified by any process — main.py reads them, merges them in memory, injects crisis markers into
+new columns, and saves the result as banks_daily_data.csv. The original CSV files are always preserved
+untouched.
+File
+Rows
+Size
+Columns
+Location
+data_part1_800k.csv
+800,000
+~360 MB
+28
+data/raw/
+data_part2_405k.csv
+405,490
+~183 MB
+28
+data/raw/
+banks_daily_data.csv (generated)
+1,205,490
+~550 MB
+35
+data/raw/
+Generated File — Additional Columns
+When main.py processes the raw CSVs, it creates banks_daily_data.csv with 7 additional columns beyond the
+original 28, giving 35 columns total:
+New Column
+Type
+Description
+date
+string (YYYY-MM-DD)
+Constructed from day + month + year columns
+bank_type
+string
+"core" for 5 D-SIBs, "periphery" for 28 others
+bank_short
+string
+Short ID: SBI, HDFC, ICICI, Axis, Kotak, etc.
+vulnerability_label_injected
+float [0,1]
+Crisis-injected vulnerability score with exponential decay
+distress_event_injected
+int {0,1}
+Binary distress flag — 1 during crisis windows
+cds_spread_bps_boosted
+float
+CDS spread amplified during crisis periods
+equity_volatility_boosted
+float
+Volatility amplified during crisis periods
+NOTE: CRITICAL: Before giving this plan to Claude Code, open data_part1_800k.csv in any text editor and verify the
+exact column names in row 1 match the 28 columns listed in Section 5 below. Even a single character difference (e.g.,
+interbank_borrow_ratio vs interbank_borrowing_ratio) will cause a silent KeyError in loader.py. Share the first 2 rows of
+your CSV with Claude Code at the start of the session.
+Section 5 — 28-Column Feature Reference
+These are the 28 columns expected in both input CSV files. Each column is used by one or more modules. The
+"Used By" column identifies which module is the primary consumer.
+#
+Column Name
+Type
+Description
+Used By
+1
+institution_id
+string
+Full bank name e.g. "State Bank of India
+(SBI)"
+All
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 9
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+#
+Column Name
+Type
+Description
+Used By
+2
+day
+int
+Day of month (1-31)
+Loader
+3
+month
+int
+Month (1-12)
+Loader
+4
+year
+int
+Year (2015-2024)
+Loader
+5
+tier1_capital_ratio
+float
+Core equity / RWA — Basel III min 6%
+GNN, Report
+6
+total_capital_ratio
+float
+Total capital / RWA — Basel III min 8%
+GNN, EWS
+7
+leverage_ratio
+float
+Assets / Tier 1 capital
+GNN
+8
+rwa_density
+float
+Risk-weighted assets / Total assets
+GNN
+9
+capital_buffer
+float
+Capital above regulatory minimum
+GNN, EWS,
+Report
+1
+0
+lcr
+float
+Liquidity Coverage Ratio — min 1.0 (100%)
+GNN, EWS
+1
+1
+nsfr
+float
+Net Stable Funding Ratio — min 1.0
+GNN
+1
+2
+short_term_funding_ratio
+float
+Short-term liabilities / Total funding
+GNN, Contagion
+1
+3
+interbank_borrowing_ratio
+float
+Borrowed from banks / Total liabilities
+Graph, Contagion
+1
+4
+interbank_exposure_ratio
+float
+Exposed to other banks / Total assets
+Graph, Contagion
+1
+5
+npl_ratio
+float
+Non-performing loans / Total loans
+GNN, EWS,
+Report
+1
+6
+loan_loss_provision_ratio
+float
+Provisions / Total loans
+GNN
+1
+7
+roe
+float
+Return on equity
+GNN, Dashboard
+1
+8
+cost_to_income
+float
+Operating cost / Net income
+GNN
+1
+9
+total_assets_usd_bn
+float
+Total assets in billion USD
+Graph (node
+size)
+2
+0
+cds_spread_bps
+float
+Credit Default Swap spread in basis points
+GNN, EWS,
+Report
+2
+1
+equity_volatility_30d
+float
+30-day rolling equity volatility
+GNN, Live
+Loader
+2
+2
+beta_to_financials
+float
+Systematic risk relative to financials sector
+GNN, Live
+Loader
+2
+3
+gsib_score
+float
+Global Systemically Important Bank score
+GNN, Graph
+2
+4
+concentration_hhi
+float
+Herfindahl-Hirschman Index
+Monte Carlo
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 10
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+#
+Column Name
+Type
+Description
+Used By
+2
+5
+network_degree
+float
+Normalized degree in interbank network
+Graph, GNN
+2
+6
+eigenvector_centrality
+float
+Network influence measure
+Graph, GNN,
+Explainer
+2
+7
+vulnerability_label
+int
+Original label (0) — overwritten by injection
+Loader
+2
+8
+distress_event
+int
+Bank-level distress flag (1=distress)
+Contagion, EWS
+GNN Feature Subset — 14 Features Used for Training
+The GNN does not use all 28 columns. It uses 14 carefully selected features that capture capital adequacy,
+liquidity position, credit quality, market risk, and network centrality. These 14 features form the node feature matrix
+X with shape [33, 14] stored in graph.pt.
+Index
+Feature Name
+Rationale
+0
+tier1_capital_ratio
+Primary capital adequacy signal
+1
+total_capital_ratio
+Regulatory capital buffer
+2
+leverage_ratio
+Systemic leverage risk
+3
+lcr
+Short-term liquidity resilience
+4
+nsfr
+Long-term funding stability
+5
+npl_ratio
+Loan book quality — key distress predictor
+6
+cds_spread_bps
+Market perception of default risk
+7
+equity_volatility_30d
+Market-implied uncertainty
+8
+interbank_borrowing_ratio
+Contagion transmission channel (borrowing side)
+9
+interbank_exposure_ratio
+Contagion transmission channel (lending side)
+10
+network_degree
+Connectivity in interbank network
+11
+eigenvector_centrality
+Systemic importance by network position
+12
+gsib_score
+Global systemic importance classification
+13
+capital_buffer
+Cushion above regulatory floor
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 11
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 6 — 9 Real Indian Financial Crises
+Nine real Indian financial crises are injected into the vulnerability labels when main.py runs. The injection uses
+exponential decay: severity is maximum on the peak date and decays to near-zero by the end date. This creates a
+realistic time-series signal rather than a flat severity block. The COVID-19 crisis has a forced override: SRI is
+guaranteed > 0.90 from 2020-03-15 to 2020-04-15 regardless of decay calculation. This spike must be visually
+unmistakable in the SRI chart — the design specification is that it be "visible from across a room."
+Crisis
+Start
+End
+Severity
+Banks
+Context
+China Yuan
+Devaluation
+2015-08-11
+2015-09-15
+35%
+Axis, ICICI, HDFC,
+Kotak, IndusInd
+China devalued CNY 2%.
+FX-exposed Indian banks
+stressed.
+Demonetization
+2016-11-08
+2016-12-31
+60%
+ALL 33
+PM Modi withdrew
+Rs500/1000.
+Unprecedented cash
+pressure.
+IL&FS; Crisis
+2018-09-21
+2018-11-30
+55%
+PSU + IDBI
+IL&FS; defaulted
+Rs91,000cr. NBFC liquidity
+freeze.
+Yes Bank Stress
+2019-03-05
+2020-03-04
+45%
+Yes, RBL, IndusInd
+NPA spiral. RBI monitoring.
+12-month stress period.
+Yes Bank Moratorium
+2020-03-05
+2020-03-13
+75%
+Yes Bank only
+RBI moratorium. Rs50k
+withdrawal cap. SBI
+rescue.
+COVID-19 PANDEMIC
+2020-03-15
+2020-06-30
+92%
+(FORCED)
+ALL 33
+National lockdown.
+Emergency rate cuts. Loan
+moratorium.
+Second COVID Wave
+2021-04-01
+2021-05-31
+50%
+ALL 33
+Delta variant. Localised
+lockdowns. Loan book
+stress.
+RBI Rate Hike Stress
+2022-05-04
+2022-09-30
+42%
+IDFC, IndusInd, Kotak,
+SFBs
+RBI hiked 190bps in 5
+months. Rate-sensitive
+banks.
+SVB Global Contagion
+2023-03-10
+2023-04-15
+32%
+AU SFB, Equitas,
+Ujjivan, CSB, CUB
+SVB collapse. Indian SFBs
+saw deposit anxiety.
+Crisis Injection Logic — Python Pseudocode
+def _inject_crisis_markers(df):
+for crisis in CRISIS_EVENTS:
+mask = (df.date >= crisis.start) & (df.date <= crisis.end)
+days_from_peak = (df.date - crisis.peak_date).dt.days.abs()
+decay = crisis.severity * exp(-0.05 * days_from_peak)
+df.loc[mask, "vulnerability_label_injected"] = decay.clip(0, 1)
+df.loc[mask & bank_mask, "distress_event_injected"] = 1
+# COVID forced override
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 12
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+covid_mask = (df.date >= "2020-03-15") & (df.date <= "2020-04-15")
+df.loc[covid_mask, "vulnerability_label_injected"] = df.loc[covid_mask,
+"vulnerability_label_injected"].clip(lower=0.92)
+return df
+Section 7 — 33 Banks — Full Classification & NSE Tickers
+The following table lists all 33 banks with their full display name (as used throughout the system), classification,
+short ID, role in the user system, and verified NSE ticker symbol for yfinance. Tickers ending in .NS are NSE-listed
+and fetched via yfinance with the .NS suffix. Banks marked STALE-RISK are smaller banks where yfinance data
+may be incomplete — the LiveDataLoader has a fallback for these.
+#
+Full Bank Name
+Type
+Short ID
+Role
+NSE Ticker
+Data
+Status
+1
+State Bank of India (SBI)
+CORE
+SBI
+ADMIN
+SBIN.NS
+Reliable
+2
+HDFC Bank
+CORE
+HDFC
+ADMIN
+HDFCBANK.NS
+Reliable
+3
+ICICI Bank
+CORE
+ICICI
+ADMIN
+ICICIBANK.NS
+Reliable
+4
+Axis Bank
+CORE
+Axis
+ADMIN
+AXISBANK.NS
+Reliable
+5
+Kotak Mahindra Bank
+CORE
+Kotak
+ADMIN
+KOTAKBANK.NS
+Reliable
+6
+AU Small Finance Bank
+PERIPHER
+Y
+AU SFB
+SUBADMIN
+AUBANK.NS
+Reliable
+7
+Bandhan Bank
+PERIPHER
+Y
+Bandhan
+SUBADMIN
+BANDHANBNK.NS
+Reliable
+8
+Bank of Baroda
+PERIPHER
+Y
+BoB
+SUBADMIN
+BANKBARODA.NS
+Reliable
+9
+Bank of India
+PERIPHER
+Y
+BoI
+SUBADMIN
+BANKINDIA.NS
+Reliable
+1
+0
+Bank of Maharashtra
+PERIPHER
+Y
+BoM
+SUBADMIN
+MAHABANK.NS
+Reliable
+1
+1
+Canara Bank
+PERIPHER
+Y
+Canara
+SUBADMIN
+CANBK.NS
+Reliable
+1
+2
+Central Bank of India
+PERIPHER
+Y
+Central
+SUBADMIN
+CENTRALBK.NS
+Reliable
+1
+3
+City Union Bank
+PERIPHER
+Y
+CUB
+SUBADMIN
+CUB.NS
+Moderate
+1
+4
+CSB Bank
+PERIPHER
+Y
+CSB
+SUBADMIN
+CSBBANK.NS
+Moderate
+1
+5
+Equitas Small Finance Bank
+PERIPHER
+Y
+Equitas
+SUBADMIN
+EQUITASBNK.NS
+Moderate
+1
+6
+Federal Bank
+PERIPHER
+Y
+Federal
+SUBADMIN
+FEDERALBNK.NS
+Reliable
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 13
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+#
+Full Bank Name
+Type
+Short ID
+Role
+NSE Ticker
+Data
+Status
+1
+7
+IDBI Bank
+PERIPHER
+Y
+IDBI
+SUBADMIN
+IDBI.NS
+Reliable
+1
+8
+IDFC FIRST Bank
+PERIPHER
+Y
+IDFC
+SUBADMIN
+IDFCFIRSTB.NS
+Reliable
+1
+9
+Indian Bank
+PERIPHER
+Y
+Indian
+SUBADMIN
+INDIANB.NS
+Reliable
+2
+0
+Indian Overseas Bank (IOB)
+PERIPHER
+Y
+IOB
+SUBADMIN
+IOB.NS
+Reliable
+2
+1
+IndusInd Bank
+PERIPHER
+Y
+IndusInd
+SUBADMIN
+INDUSINDBK.NS
+Reliable
+2
+2
+J&K; Bank
+PERIPHER
+Y
+J&K;
+SUBADMIN
+J&KBANK.NS;
+Moderate
+2
+3
+Karnataka Bank
+PERIPHER
+Y
+KarBank
+SUBADMIN
+KTKBANK.NS
+Moderate
+2
+4
+Karur Vysya Bank
+PERIPHER
+Y
+KVB
+SUBADMIN
+KARURVYSYA.NS
+Moderate
+2
+5
+Punjab & Sind Bank
+PERIPHER
+Y
+P&S;
+SUBADMIN
+PSB.NS
+Moderate
+2
+6
+Punjab National Bank (PNB)
+PERIPHER
+Y
+PNB
+SUBADMIN
+PNB.NS
+Reliable
+2
+7
+RBL Bank
+PERIPHER
+Y
+RBL
+SUBADMIN
+RBLBANK.NS
+Reliable
+2
+8
+South Indian Bank
+PERIPHER
+Y
+SIB
+SUBADMIN
+SOUTHBANK.NS
+Moderate
+2
+9
+Tamilnad Mercantile Bank
+PERIPHER
+Y
+TMB
+SUBADMIN
+TMB.NS
+Stale-Risk
+3
+0
+UCO Bank
+PERIPHER
+Y
+UCO
+SUBADMIN
+UCOBANK.NS
+Reliable
+3
+1
+Ujjivan Small Finance Bank
+PERIPHER
+Y
+Ujjivan
+SUBADMIN
+UJJIVANSFB.NS
+Moderate
+3
+2
+Union Bank of India
+PERIPHER
+Y
+Union
+SUBADMIN
+UNIONBANK.NS
+Reliable
+3
+3
+Yes Bank
+PERIPHER
+Y
+Yes
+SUBADMIN
+YESBANK.NS
+Reliable
+—
+RBI (Reserve Bank of India)
+REGULAT
+OR
+RBI
+SUPERADM
+IN
+N/A
+No ticker
+NOTE: Stale-Risk banks (TMB) may not have consistent yfinance data. The LiveDataLoader checks if the last fetch
+timestamp is > 24 hours old. If yes, it marks the bank node with a DATA STALE badge and uses the last known value
+rather than crashing. J&K; Bank ticker may need verification — if JKBANK.NS does not return data, try J-KBANK.NS.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 14
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 8 — Live Market Data via yfinance — Complete Design
+The LiveDataLoader class in src/data/live_loader.py fetches real NSE/BSE stock data for all 33 banks using the
+yfinance library. This is the foundation of the Live Market Mode. The design handles rate limiting, missing data,
+market hours detection, and feature mapping from stock signals to the 28-column financial feature space that all
+downstream modules expect.
+How yfinance Works for Indian Stocks
+• NSE-listed stocks use the .NS suffix: SBIN.NS, HDFCBANK.NS, ICICIBANK.NS
+• BSE-listed stocks use the .BO suffix — not needed since all 33 banks are NSE-listed
+• yfinance.Ticker("SBIN.NS").history(period="5d") returns OHLCV data for last 5 trading days
+• Market hours: NSE is open Monday-Friday 9:15 AM to 3:30 PM IST (UTC+5:30)
+• Outside market hours, yfinance returns the last closing price — still valid for the model
+• yfinance has soft rate limits: max ~2000 requests per hour per IP — your 5-min cache keeps you well under
+Feature Mapping — Stock Signals to Financial Features
+The LiveDataLoader cannot directly observe the 28 financial columns from stock price alone. Instead, it uses
+stock-derived signals to UPDATE the most market-sensitive features, while keeping the structural features
+(interbank ratios, capital ratios) at their last known CSV values. This hybrid approach is both honest and powerful
+— you are augmenting structural data with market signals, which is exactly what real financial risk models do.
+Stock Signal
+Formula
+Updates Feature
+Rationale
+Daily Return
+(close - prev_close) /
+prev_close
+equity_volatility_30d
+Direct volatility signal
+5-day Rolling Return
+sum(daily_returns[-5:])
+vulnerability_label_injecte
+d
+Sustained decline = stress
+Volume Spike + Price
+Drop
+volume > 2x avg AND return <
+-2%
+cds_spread_bps (boosted)
+Panic selling proxy
+Daily Return < -3%
+Trigger flag
+distress_event_injected
+Sharp single-day decline
+10-day Volatility
+std(daily_returns[-10:])
+beta_to_financials
+Short-term systematic risk
+5-day Return < -8%
+Trigger flag
+vulnerability_label += 0.3
+Sustained downtrend = vulnerability
+Price at 52-week low
+close < min(close[-252:])
+capital_buffer (reduce)
+Market distress indicator
+yfinance Cache Design
+The cache is a lightweight SQLite table in data/cache.db with the following structure. Polling interval is 5 minutes
+maximum. All downstream modules read from the cache, never directly from yfinance. This ensures that even if
+yfinance is temporarily unavailable, the dashboard continues showing the last known data with a STALE timestamp
+badge.
+CREATE TABLE live_cache (
+ticker TEXT PRIMARY KEY,
+bank_name TEXT NOT NULL,
+close_price REAL,
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 15
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+daily_return REAL,
+volume REAL,
+volatility_10d REAL,
+mapped_features TEXT, -- JSON blob of all 28 features
+last_updated TEXT, -- ISO timestamp
+is_stale INTEGER DEFAULT 0
+)
+Section 9 — Dual Mode Architecture
+The dual mode is the architectural backbone of the real-time integration. A single toggle switch in the dashboard
+header switches the entire data pipeline between Historical Replay Mode and Live Market Mode. Critically, all
+downstream 
+modules 
+(GNN, 
+ContagionSimulator, 
+MonteCarloStressTester, 
+EarlyWarningDetector,
+ReportGenerator, AlertManager) are completely unaware of which mode is active — they all receive the same
+DayResult object format regardless.
+Aspect
+Historical Replay Mode
+Live Market Mode
+Data Source
+banks_daily_data.csv (1.2M rows)
+yfinance NSE/BSE API + cache.db
+Date Control
+Full calendar picker, 2015-2024
+Current date only (rolling 30-day window
+shown)
+SRI Chart
+Full 2015-2024 time series
+Rolling 30-day window
+Crisis Events
+Hardcoded CRISIS_EVENTS calendar
+EWS signal-driven dynamic detection
+Crisis Banner
+Shows real historical crisis names
+Shows EWS level: ELEVATED /
+CRITICAL
+Monte Carlo
+Runs on date-range snapshot
+Runs on current day snapshot only
+Update Frequency
+Manual — user controls replay
+Every 5 minutes (yfinance poll interval)
+Market Status Badge
+Shows "HISTORICAL REPLAY"
+Shows "MARKET: OPEN/CLOSED +
+timestamp"
+Contradiction Handling
+N/A — single data source
+Split panel: Live GNN vs Historical
+Benchmark
+3D Network
+Shows node colors from CSV vulnerability
+Shows node colors from live-mapped
+vulnerability
+Shock Simulation
+Available (uses historical baseline)
+Available (uses live data baseline)
+LLM Report
+Available
+Available (mentions live data in report)
+Alert System
+Disabled (historical data — no real alerts)
+ACTIVE — real alerts triggered by live
+thresholds
+NOTE: The Alert System is DISABLED in Historical Replay Mode. This is intentional. You do not want fake alerts firing
+on a 2019 replay date while someone is logged in as a real bank user on the demo network. Alerts only fire in Live
+Market Mode when real thresholds are crossed by real market data.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 16
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART III — COMPLETE FILE STRUCTURE
+Section 10 — Full Directory Tree — 52 Files
+The following is the complete directory tree for the project. Every file is listed with its path and a precise one-line
+description. Claude Code must create files at exactly these paths. No deviations in naming or location — this is the
+contract between all four team members.
+financial_contagion_monitor/
+III main.py # Master orchestrator — runs entire pipeline
+III requirements.txt # All Python dependencies
+III .env # JWT secret, config vars (NOT in GitHub)
+III .gitignore # Excludes .env, data/raw/*.csv, __pycache__
+III README.md # Setup and run instructions
+III credentials.txt # 35 user passwords — for demo use only
+III data/
+I III raw/
+I I III data_part1_800k.csv # 800,000 rows — source data (you provide)
+I I III data_part2_405k.csv # 405,490 rows — source data (you provide)
+I I III banks_daily_data.csv # Generated by main.py — 1,205,490 rows
+I I III graph.pt # PyTorch Geometric graph [33 x 14]
+I I III gnn_model.pt # Trained GNN weights — best checkpoint
+I I III node_mapping.csv # bank_name -> matrix index
+I I III node_positions.json # {bank_name: [x,y,z]} for 3D network
+I I III sri_series.csv # Pre-computed daily SRI 2015-2024
+I I III feature_names.txt # 14 GNN feature names with indices
+I III security/
+I I III users.db # SQLite — all 35 user accounts
+I I III audit.log # Hash-chained tamper-evident audit trail
+I III cache.db # SQLite — yfinance live data cache
+III src/
+I III __init__.py
+I III data/
+I I III __init__.py
+I I III loader.py # RealDataLoader — CSV merge + crisis injection
+I I III live_loader.py # LiveDataLoader — yfinance + feature mapping
+I I III cache.py # LiveCache — SQLite cache read/write
+I III graph/
+I I III __init__.py
+I I III builder.py # GraphBuilder — builds graph.pt from bank data
+I III simulation/
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 17
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+I I III __init__.py
+I I III contagion.py # ContagionSimulator — cascade propagation
+I I III montecarlo.py # MonteCarloStressTester — 1000 runs + SRI CI
+I III gnn/
+I I III __init__.py
+I I III model.py # FinancialGCN — GCN architecture [14->64->32->2]
+I I III trainer.py # GNNTrainer — training loop + AUC + early stopping
+I I III inference.py # GNNInferenceEngine — live prediction at dashboard runtime
+I I III explainer.py # GNNBankExplainer — feature importance per bank
+I III replay/
+I I III __init__.py
+I I III engine.py # ReplayEngine — seek/step over 3653 days
+I III ews/
+I I III __init__.py
+I I III detector.py # EarlyWarningDetector — multi-threshold EWS
+I III security/
+I I III __init__.py
+I I III auth.py # JWT auth, bcrypt, rate limiting, audit log
+I I III roles.py # Role enforcement — endpoint-level access control
+I III alerts/
+I I III __init__.py
+I I III manager.py # AlertManager — shared alert bus + routing
+I III reports/
+I III __init__.py
+I III generator.py # ReportGenerator — template engine + Ollama wrapper
+I III llm_client.py # OllamaClient — HTTP calls to localhost:11434
+I III pdf_export.py # PDFExporter — reportlab PDF generation
+III dashboard/
+I III __init__.py
+I III app.py # Dash app init, server, layout mount
+I III layout.py # Full UI layout — all 12 sections
+I III callbacks.py # All Dash callbacks — interactions + updates
+III tests/
+I III conftest.py # Shared pytest fixtures
+I III test_loader.py # 20 tests — data loading + crisis injection
+I III test_graph.py # 20 tests — graph structure + centrality
+I III test_simulation.py # 10 tests — contagion cascade
+I III test_montecarlo.py # 10 tests — SRI + CI + distributions
+I III test_gnn.py # 10 tests — model shape + AUC
+I III test_replay.py # 10 tests — seek/step/COVID spike
+I III test_security.py # 10 tests — auth + roles + lockout
+I III test_alerts.py # 10 tests — alert routing + delivery
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 18
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+I III test_live_loader.py # 10 tests — yfinance mock + feature mapping
+III assets/
+III style.css # Dash CSS overrides — black theme enforcement
+# Auto-created at runtime (not committed to GitHub):
+# data/raw/banks_daily_data.csv — generated by main.py
+# data/raw/sri_series.csv — generated by main.py (pre-computed SRI)
+# data/raw/gnn_model.pt — trained GNN weights
+# data/security/users.db — user accounts
+# data/security/audit.log — audit trail
+# data/cache.db — yfinance cache
+# reports/exports/*.pdf — exported LLM reports
+Section 11 — Module Dependency Map
+Module
+Depends On
+Depended On By
+loader.py
+pandas, numpy
+main.py, replay/engine.py, tests/
+live_loader.py
+yfinance, cache.py, pandas
+dashboard/callbacks.py,
+alerts/manager.py
+cache.py
+sqlite3
+live_loader.py
+builder.py
+loader.py, torch, torch_geometric
+main.py, gnn/trainer.py
+contagion.py
+numpy, networkx
+dashboard/callbacks.py,
+reports/generator.py
+montecarlo.py
+numpy, scipy, loader.py
+dashboard/callbacks.py,
+reports/generator.py
+model.py
+torch, torch_geometric
+trainer.py, explainer.py
+trainer.py
+model.py, builder.py, sklearn
+main.py
+explainer.py
+model.py, graph.pt
+dashboard/callbacks.py,
+reports/generator.py
+engine.py
+loader.py, live_loader.py
+dashboard/callbacks.py
+detector.py
+numpy
+dashboard/callbacks.py,
+alerts/manager.py, reports/generator.py
+auth.py
+bcrypt, pyjwt, sqlite3
+dashboard/callbacks.py, roles.py
+roles.py
+auth.py
+dashboard/callbacks.py,
+alerts/manager.py
+manager.py
+sqlite3, roles.py, detector.py
+dashboard/callbacks.py
+generator.py
+llm_client.py, contagion.py, montecarlo.py,
+explainer.py
+dashboard/callbacks.py
+llm_client.py
+requests, json
+generator.py
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 19
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Module
+Depends On
+Depended On By
+pdf_export.py
+reportlab
+dashboard/callbacks.py
+app.py
+dash, layout.py, callbacks.py, auth.py
+Entry point
+layout.py
+dash, plotly
+app.py
+callbacks.py
+engine.py, contagion.py, montecarlo.py, explainer.py,
+manager.py, generator.py, auth.py
+app.py
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 20
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 12 — Data Flow — End to End
+The following describes the complete data flow through the system from startup to rendered dashboard, for both
+Historical and Live modes.
+Historical Mode Flow
+• User runs: conda activate contagion && python main.py
+I RealDataLoader.load_from_parts() reads both CSVs, merges by row concatenation
+I _build_date_column() constructs date string from day/month/year
+I _inject_crisis_markers() adds 7 new columns — COVID forced override applied
+I banks_daily_data.csv saved to data/raw/ (~550MB, one-time operation)
+• GraphBuilder.build_graph_from_real_data() creates graph.pt
+I Reads average feature values per bank from banks_daily_data.csv
+I Creates PyG Data object: x=[33,14], edge_index=[2,N_edges], edge_attr=[N_edges,2]
+I Core-core: 10 bidirectional edges. Core-periphery: 1-3 edges per periphery bank
+I Saves graph.pt and node_mapping.csv to data/raw/
+• GNNTrainer.train() loads graph.pt, trains FinancialGCN, saves model weights
+• User runs: python dashboard/app.py
+I Dash app initializes, loads auth.py, creates users.db if not exists
+I ReplayEngine.load() loads full banks_daily_data.csv into memory
+I Dashboard renders login page
+• User logs in → JWT issued with {bank_name, role, session_id}
+• Dashboard renders role-appropriate layout
+• User selects date via calendar picker → ReplayEngine.seek(date)
+I seek() aggregates 330 rows for that date into 33 BankSnapshot objects
+I Returns DayResult: {date, snapshot, sri, top_risks, crisis_active, ews_level}
+• Dash callbacks update: 3D network, SRI chart, KPI cards, tables, crisis banner
+• User clicks node → chain highlight callback fires → non-connected nodes dim
+• User runs shock simulation → ContagionSimulator.run() → cascade table + animated network
+• User clicks Generate Report → ReportGenerator.generate() → Ollama or template → rendered in UI
+Live Mode Flow (additional steps after toggle)
+• User clicks [HISTORICAL REPLAY → LIVE MARKET] toggle
+I DATA_MODE server variable switches to "live"
+I Market status badge updates to show OPEN/CLOSED
+• dcc.Interval component triggers every 5 minutes
+I LiveDataLoader.get_current() checks cache freshness
+I If stale: calls yfinance for all 33 tickers, maps signals to features, updates cache
+I Returns DayResult object with live-mapped features (same format as historical)
+• All downstream modules process identically to historical mode
+• EWS fires thresholds based on live data → AlertManager.check_and_fire()
+I If threshold crossed: writes alert to alerts table in users.db
+• Each logged-in client polls /api/alerts?bank= every 3 seconds
+I If new unacknowledged alert: red overlay triggers on that client screen
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 21
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+I RBI dashboard shows all active alerts in priority queue
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 22
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART IV — ALL FEATURE SPECIFICATIONS
+Play/Auto-Replay Interval Component
+The sidebar has a Play button for auto-advancing through dates. This requires a dedicated dcc.Interval component
+separate from the live-update-interval. Add to layout.py alongside the other interval components:
+dcc.Interval(
+id="play-interval",
+interval=1000, # 1 second default — overridden by speed-slider
+disabled=True, # starts disabled, enabled when Play clicked
+n_intervals=0
+)
+speed-slider values map to interval_ms: {1: 2000ms (slow), 2: 1000ms (normal), 3: 500ms (fast), 4: 200ms (turbo)}.
+The on_play callback updates both play-interval.disabled and play-interval.interval.
+NSE Market Holidays — Handling
+NSE is closed on approximately 14-16 national holidays per year beyond weekends. When yfinance returns no
+data for a trading day that is not a weekend, it is likely a market holiday. The LiveDataLoader handles this as
+follows:
+NSE_HOLIDAYS_2025_2026 = [
+# 2025
+"2025-01-26", # Republic Day
+"2025-02-26", # Mahashivratri
+"2025-03-14", # Holi
+"2025-04-14", # Dr. Ambedkar Jayanti / Ram Navami
+"2025-04-18", # Good Friday
+"2025-05-01", # Maharashtra Day
+"2025-08-15", # Independence Day
+"2025-10-02", # Gandhi Jayanti
+"2025-10-20", # Diwali Laxmi Pujan (approx)
+"2025-10-21", # Diwali Balipratipada (approx)
+"2025-11-05", # Prakash Gurpurab
+"2025-12-25", # Christmas
+# 2026 — verify from NSE website before demo
+"2026-01-26", # Republic Day
+"2026-03-03", # Holi (approx)
+]
+def _is_market_open(self) -> bool:
+import pytz
+ist = pytz.timezone("Asia/Kolkata")
+now = datetime.now(ist)
+date_str = now.strftime("%Y-%m-%d")
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 23
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+if now.weekday() >= 5: return False # Sat=5, Sun=6
+if date_str in NSE_HOLIDAYS_2025_2026: return False
+market_open = now.replace(hour=9, minute=15, second=0)
+market_close = now.replace(hour=15, minute=30, second=0)
+return market_open <= now <= market_close
+NOTE: Verify the 2026 NSE holiday list at https://www.nseindia.com/regulations/market-timings-holidays one week
+before the demo. The list above is approximate. Add any missing holidays to NSE_HOLIDAYS_2025_2026 in
+live_loader.py.
+Section 13 — Feature 1: Calendar Date Jump
+A date picker component in the sidebar allows the user to jump directly to any date in the historical range without
+using the play/next/prev controls. This feature only applies in Historical Replay Mode. In Live Market Mode, the
+date picker is disabled and shows "LIVE — Current Date."
+Component Specification
+• Component: dcc.DatePickerSingle from Plotly Dash
+• ID: date-picker-single
+• Min date: 2015-01-01 | Max date: 2024-12-31
+• Display format: DD MMM YYYY (e.g., 15 Mar 2020)
+• Initial value: 2020-03-15 (COVID peak — most dramatic opening state for demo)
+• Calendar theme: dark — calendar_class="dark-calendar" styled in assets/style.css
+• Disabled when DATA_MODE == "live"
+Callback Logic
+@app.callback(
+[Output("network-graph","figure"),
+Output("sri-chart","figure"),
+Output("kpi-date","children"),
+Output("top-risk-table","data"),
+Output("all-banks-table","data"),
+Output("crisis-banner","style"),
+Output("ews-banner","children")],
+Input("date-picker-single","date"),
+State("session-store","data"))
+def on_date_select(selected_date, session):
+if not selected_date: raise PreventUpdate
+result = replay_engine.seek(selected_date)
+return build_all_outputs(result, session)
+NOTE: If the selected date falls on a weekend (no trading data), ReplayEngine.seek() snaps to the nearest Friday and
+shows a small notification: "Weekend selected — showing nearest trading day: [date]" in the status bar.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 24
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 14 — Feature 2: 3D Node Click Chain Highlight
+When a user clicks any node in the 3D network graph, the system highlights the contagion chain from that bank —
+showing which banks it is directly exposed to — while dimming all unrelated nodes and edges. The clicked bank's
+stats panel remains fully visible and populated. A "Clear Selection" button resets the graph to full view.
+Visual Behavior
+• Selected node: increases to 1.5x size, glows with pulsing white ring (CSS animation)
+• Direct neighbors: remain at full opacity, edges between them highlighted in CYAN (#00C2FF)
+• All other nodes: opacity drops to 0.08 — ghost-like, still visible but clearly de-prioritized
+• All other edges: opacity drops to 0.05 — nearly invisible
+• Edge width between selected bank and neighbors: proportional to interbank_exposure_ratio (2-6px)
+• Annotation box near selected node: shows bank name, vulnerability score, top 2 connected banks
+• Stats panel: unchanged — continues showing clicked bank's full 28-column metrics
+Technical Implementation
+Plotly Scatter3d does not support per-point opacity natively. The implementation splits the figure into multiple
+traces: one for the selected node, one for neighbor nodes, one for dimmed nodes, one for highlighted edges, and
+one for dimmed edges. The clickData callback rebuilds all traces.
+@app.callback(
+Output("network-graph","figure"),
+Output("bank-stats-panel","children"),
+Input("network-graph","clickData"),
+Input("clear-selection-btn","n_clicks"),
+State("current-day-result","data"))
+def on_node_click(click_data, clear_clicks, day_result_json):
+ctx = dash.callback_context
+if ctx.triggered_id == "clear-selection-btn":
+return build_full_network(day_result), []
+if not click_data: raise PreventUpdate
+bank_name = click_data["points"][0]["customdata"]["bank_name"]
+neighbors = get_neighbors(bank_name, graph)
+fig = build_highlighted_network(bank_name, neighbors, day_result)
+stats = build_stats_panel(bank_name, day_result)
+return fig, stats
+Chain Depth
+The highlight shows DIRECT neighbors only (1-hop) by default. A small toggle labeled "Show 2nd-degree chain"
+extends to 2-hop neighbors shown at medium opacity. 2-hop neighbors use orange edges to distinguish from direct
+(cyan) connections. Never go beyond 2 hops — with 33 nodes, 3-hop would highlight almost everyone and defeats
+the purpose.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 25
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 15 — Feature 3: Shock Simulation Playground
+The shock simulation is a fully interactive sandbox that lets users select any of the 33 banks as the shock origin,
+choose shock magnitude and type, and watch the cascade propagate through the network in real time. It operates
+as a separate mode from live data — a clearly labeled sandbox that does not affect the real dashboard state.
+Input Controls
+Control
+Type
+Options/Range
+Default
+Shock Origin Bank
+dcc.Dropdown
+All 33 bank names (full names)
+Yes Bank
+Shock Magnitude
+dcc.Slider
+10% to 100% in 5% steps
+75%
+Shock Type
+dcc.RadioItems
+Liquidity Crisis / Capital Shortfall / NPL Spike
+/ Market Panic
+Liquidity Crisis
+Cascade Steps
+dcc.Slider
+1 to 5 propagation steps
+3
+Run Simulation
+html.Button
+Triggers simulation callback
+—
+Reset
+html.Button
+Clears simulation, restores live/replay state
+—
+Animate Steps
+dcc.Checklist
+If checked, steps animate one by one at 1s
+intervals
+Checked
+Shock Type — Feature Perturbation Map
+Each shock type perturbs a different set of features in the origin bank's snapshot before running the cascade. This
+makes each shock type produce a different propagation pattern.
+Shock Type
+Features Perturbed
+Primary Channel
+Liquidity Crisis
+lcr -=0.4, nsfr -=0.3, short_term_funding_ratio +=0.25
+Interbank borrowing — banks that lent to
+origin get hit first
+Capital Shortfall
+tier1_capital_ratio -=0.3, capital_buffer -=0.4,
+total_capital_ratio -=0.25
+Solvency cascade — highest-exposure banks
+affected
+NPL Spike
+npl_ratio +=0.3, loan_loss_provision_ratio +=0.2, roe
+-=0.3
+Credit channel — banks with similar loan
+books
+Market Panic
+cds_spread_bps *=3, equity_volatility_30d *=2.5,
+beta_to_financials +=0.4
+Market contagion — high-beta, high-centrality
+banks
+Output Display
+• SIMULATION MODE banner: amber bar across top — "SIMULATION MODE — NOT LIVE DATA —
+SANDBOX ONLY"
+• 3D Network: uses Feature 2 chain highlight logic — origin bank red/purple, cascade banks orange in
+sequence
+• Cascade Timeline Table: columns — Step | Bank Name | Via Channel | Exposure Weight | Resulting
+Vulnerability | Status
+• KPI row updates to show simulation values (not live) with amber border indicating simulation mode
+• RBI Intervention Flag: if any D-SIB (SBI/HDFC/ICICI/Axis/Kotak) enters the cascade at any step — red
+banner: "RBI INTERVENTION LIKELY — D-SIB AFFECTED"
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 26
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+• Estimated Liquidity Injection: if RBI flag fires, calculate capital shortfall in Rs Cr based on: shortfall = max(0,
+regulatory_min - current_tier1) * total_assets_usd_bn * 82 (USD/INR)
+Alert System Integration
+Simulation mode ONLY triggers the shared alert system (Feature 6) if ALL THREE conditions are met: (1) shock
+magnitude >= 60%, (2) at least one D-SIB appears in the cascade chain, and (3) DATA_MODE is "live". In
+historical replay mode, simulation alerts are always suppressed. When triggered, the alert message includes the
+text "SIMULATION WARNING" to distinguish it from a real data alert.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 27
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 16 — Feature 4: LLM Report System
+The LLM report system generates a detailed, data-driven crisis analysis report using a two-layer architecture: a
+structured template engine that extracts and formats all computed outputs, combined with Ollama's local LLM for
+fluent prose generation. The report is rendered in the dashboard and exportable as a PDF. Every number in the
+report comes from the actual computed engine outputs — the LLM only provides prose structure and fluency, it
+never invents financial data.
+RAM Requirements
+Model
+RAM Needed
+Quality
+Inference
+Time
+Recommendation
+flan-t5-base (old)
+1.5 GB
+Poor — 2 lines max
+< 5 sec
+DO NOT USE
+llama3.2:3b (Ollama)
+6 GB min / 8 GB ideal
+Good — proper
+paragraphs
+15-30 sec
+USE if 8GB RAM
+mistral:7b (Ollama)
+10 GB min / 12 GB
+ideal
+Very Good —
+sophisticated
+45-60 sec
+USE if 16GB RAM
+llama3.1:8b (Ollama)
+10 GB min
+Best local quality
+45-60 sec
+USE if 16GB RAM
+Report Architecture — Two-Layer Design
+• Layer 1 — Data Extraction (ReportGenerator.extract_data())
+I Reads DayResult: sri, top_risks list, crisis_active flag, ews_level
+I Reads ContagionSimulator.last_result: cascade chain with bank names and exposure values
+I Reads MonteCarloStressTester.last_result: SRI 95% CI, recovery rate
+I Reads GNNBankExplainer.top_features(bank): top 3 feature importances per at-risk bank
+I Reads EarlyWarningDetector.current_state: warning level, triggered thresholds
+I Computes RBI intervention flag: any D-SIB in top_risks AND sri > 0.65
+I Computes estimated liquidity injection amount in Rs Cr
+• Layer 2 — Prose Generation (OllamaClient.generate())
+I Builds a structured JSON prompt payload with all extracted data
+I Sends to Ollama API at http://localhost:11434/api/generate
+I System prompt instructs: "You are RBI's chief risk analyst. Write a formal crisis report."
+I User prompt injects all data and requests specific 6-section structure
+I max_tokens=600, temperature=0.3 (low — we want factual, not creative)
+I Response parsed and rendered in dashboard
+• Fallback — Template Engine (if Ollama unavailable)
+I Pre-written report template with {placeholder} substitution
+I Produces accurate, readable report without any LLM — always works
+I Report is clearly labeled "TEMPLATE REPORT — Ollama Unavailable"
+Report Sections — What Gets Generated
+Section
+Content
+Data Source
+1. Crisis Executive
+Summary
+What event is occurring, severity level, date, affected
+bank count
+DayResult.crisis_active, sri, ews_level
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 28
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section
+Content
+Data Source
+2. Systemic Risk Index
+Analysis
+Current SRI value, 95% confidence interval, trend
+direction, comparison to historical crises
+MonteCarloStressTester SRI_CI
+3. Contagion Chain
+Analysis
+Which bank is the origin, step-by-step cascade with
+exposure values, total banks at risk
+ContagionSimulator.last_result
+4. Banks Likely to Be
+Infected Next
+Top 3 banks by GNN vulnerability probability, why each
+is at risk (top feature from explainer)
+GNNBankExplainer,
+DayResult.top_risks
+5. RBI Action Required?
+Binary YES/NO flag + if YES: recommended action,
+estimated liquidity injection in Rs Cr, urgency level
+Computed from D-SIB flags + capital
+shortfall
+6. Recovery Timeline
+Estimate
+Based on Monte Carlo recovery rate: expected days to
+SRI < 0.5, pessimistic and optimistic scenarios
+MonteCarloStressTester.recovery_rat
+e
+Ollama Prompt Template
+SYSTEM: You are the Reserve Bank of India Chief Risk Officer.
+Write a formal financial crisis report. Be precise and factual.
+Use only the data provided. Do not invent figures.
+USER: Generate a crisis report for the following situation:
+Date: {date}
+Systemic Risk Index: {sri:.3f} (95% CI: {sri_low:.3f} - {sri_high:.3f})
+Early Warning Level: {ews_level}
+Crisis Active: {crisis_name if active else "None"}
+Top At-Risk Banks: {top_risks_list}
+Contagion Chain: {cascade_chain}
+D-SIB Affected: {dsib_flag} | Est. Injection: Rs {injection_cr} Cr
+Recovery Rate: {recovery_days} days to stabilise
+Write exactly 6 sections as specified. Each section: 2-4 sentences.
+Total length: 350-450 words. Use formal RBI language.
+Section 17 — Feature 5: 33-User Role & Password System
+The system supports 35 user accounts across 4 role tiers. Every user gets a dedicated bank-branded login
+experience. Role restrictions are enforced at both UI level and API level — a SubAdmin JWT cannot reach
+Admin-only endpoints even if the request is crafted manually.
+Role Hierarchy
+Role
+Count
+Banks
+Permissions
+Dashboard View
+SUPERADMIN
+1
+RBI
+All endpoints, force-alert any bank, trigger
+system-wide stress, view all 33 banks,
+see full audit log
+Full system — all 33
+banks, global SRI, alert
+queue, all controls
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 29
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Role
+Count
+Banks
+Permissions
+Dashboard View
+ADMIN
+5
+SBI, HDFC, ICICI,
+Axis, Kotak
+Own bank full view, system-wide risk
+view, see which periphery banks expose
+to them, read shock simulation results
+Own bank + full network +
+read-only system metrics
+SUBADMIN
+28
+All 28 periphery banks
+Own bank metrics only, own direct
+connections, own alerts only, cannot see
+other banks' detailed data
+Own bank dashboard +
+limited network view
+showing only direct
+connections
+DEMO
+1
+DEMO account
+Read-only view of all data, no alerts, no
+simulation, for panel demonstration
+Full read-only system view
+Database Schema — users.db
+CREATE TABLE users (
+user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+username TEXT UNIQUE NOT NULL,
+password_hash TEXT NOT NULL, -- bcrypt hash
+bank_name TEXT NOT NULL,
+bank_short TEXT NOT NULL,
+role TEXT NOT NULL, -- SUPERADMIN/ADMIN/SUBADMIN/DEMO
+accent_color TEXT, -- Bank-specific UI accent hex
+failed_attempts INTEGER DEFAULT 0,
+locked_until TEXT, -- ISO timestamp or NULL
+last_login TEXT,
+created_at TEXT DEFAULT CURRENT_TIMESTAMP
+)
+JWT Token Structure
+{
+"sub": "username",
+"bank_name": "State Bank of India (SBI)",
+"bank_short": "SBI",
+"role": "ADMIN",
+"session_id": "uuid4-string", -- unique per login session
+"iat": 1700000000, -- issued at
+"exp": 1700043200 -- expires in 12 hours
+}
+Security Enforcement per Endpoint
+• POST /api/login — no auth required. Rate limited: 5 attempts/15min per IP
+• GET /api/dashboard-data — requires valid JWT (any role)
+• POST /api/run-shock — requires ADMIN or SUPERADMIN role
+• POST /api/force-alert — requires SUPERADMIN role only
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 30
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+• GET /api/alerts — requires valid JWT, returns ONLY alerts for jwt.bank_name
+• GET /api/all-alerts — requires SUPERADMIN role
+• GET /api/audit-log — requires SUPERADMIN role
+• POST /api/acknowledge-alert — requires valid JWT, can only ack own bank alerts
+Section 18 — Feature 6: Shared Real-Time Alert Network
+This is the most visually dramatic feature of the entire project and the one most likely to be remembered by the
+panel. When three laptops are on the same network all connected to the Dash server, a cascade beginning at Yes
+Bank will cause: (1) the Yes Bank screen to go red immediately, (2) RBL Bank and IndusInd Bank screens to go
+red at step 2, (3) the RBI screen to show all three alerts in its priority queue simultaneously, with bank names and
+severity. This demo sequence should be rehearsed multiple times before the panel.
+Database Schema — alerts table in users.db
+CREATE TABLE alerts (
+alert_id INTEGER PRIMARY KEY AUTOINCREMENT,
+target_bank TEXT NOT NULL, -- who this alert is for
+severity TEXT NOT NULL, -- LOW / ELEVATED / CRITICAL / COLLAPSE
+title TEXT NOT NULL,
+message TEXT NOT NULL,
+source TEXT NOT NULL, -- "LIVE_DATA" / "SIMULATION" / "RBI_MANUAL"
+triggered_at TEXT NOT NULL, -- ISO timestamp
+acknowledged INTEGER DEFAULT 0,
+acknowledged_by TEXT,
+acknowledged_at TEXT
+)
+Alert Severity Thresholds
+Severity
+Trigger Condition
+Visual Effect
+Duration
+LOW
+vulnerability_label > 0.5 OR npl_ratio
+> 0.12
+Amber border on bank card in RBI
+view
+Persistent until acked
+ELEVATED
+vulnerability_label > 0.65 OR
+cds_spread_bps > 300
+Amber EWS banner on bank screen
+Persistent until acked
+CRITICAL
+vulnerability_label > 0.80 OR SRI >
+0.70
+Red screen flash + popup on bank
+screen
+10 seconds flash, then
+popup remains
+COLLAPSE
+vulnerability_label > 0.92 OR
+distress_event == 1
+Full red screen + siren icon +
+mandatory ack
+Stays until explicitly
+acknowledged
+Red Screen Implementation
+/* assets/style.css */
+@keyframes critical-flash {
+0% { background-color: #F85149; }
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 31
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+25% { background-color: #3d0000; }
+50% { background-color: #F85149; }
+75% { background-color: #5c0000; }
+100% { background-color: #F85149; }
+}
+.alert-overlay {
+position: fixed; top: 0; left: 0;
+width: 100vw; height: 100vh; z-index: 9999;
+display: flex; align-items: center; justify-content: center;
+animation: critical-flash 1s ease-in-out 10;
+}
+Polling Architecture
+• Each browser session has a dcc.Interval with interval=3000ms (3 seconds)
+• Callback fires: GET /api/alerts?bank=&since;=
+• Server returns JSON list of unacknowledged alerts for that bank
+• If list non-empty: trigger red overlay via Output("alert-overlay","style")
+• Alert modal shows: severity badge, title, message, triggered_at, Acknowledge button
+• Acknowledge button: POST /api/acknowledge-alert with alert_id — marks DB row
+• RBI dashboard has a dedicated alerts panel — shows all banks' active alerts
+• RBI alert row columns: Bank Name | Severity | Title | Triggered At | Status
+Section 19 — Feature 7+8: Dual Mode + Stock Integration
+This section covers the complete implementation of the dual-mode dashboard and the real-time stock data
+integration. The toggle switch, mode switching logic, yfinance polling, feature mapping, and the contradiction panel
+are all specified here.
+Mode Toggle Component
+• Component: dcc.RadioItems styled as a toggle switch
+• ID: data-mode-toggle
+• Options: [{"label": "HISTORICAL REPLAY", "value": "historical"}, {"label": "LIVE MARKET", "value": "live"}]
+• Default: "historical"
+• Location: Right side of header bar, next to market status badge
+• Style: Active mode has electric blue background, inactive is dark grey
+Contradiction Panel — Historical vs Live
+When in Live Mode, the dashboard shows a split comparison panel at the bottom of the main view. Left side shows
+"LIVE GNN OUTPUT" — the model's current vulnerability assessment based on real stock data. Right side shows
+"HISTORICAL BENCHMARK" — the model's output for the same calendar date in the historical CSV data (if
+available). This directly addresses the panel's concern about validation. The framing text below the panel reads:
+"Historical crisis data used for model calibration. Live stock signals update the real-time risk assessment."
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 32
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Live Mode Update Logic
+@app.callback(
+[multiple outputs...],
+Input("live-update-interval","n_intervals"),
+State("data-mode-toggle","value"))
+def on_live_update(n_intervals, mode):
+if mode != "live": raise PreventUpdate
+live_result = live_loader.get_current()
+alert_manager.check_and_fire(live_result)
+return build_all_outputs(live_result, session)
+Section 20 — Feature 9: Report PDF Export
+After the LLM report is generated and rendered in the dashboard, a single "Export as PDF" button saves it as a
+professionally formatted PDF using reportlab. This PDF can be printed and handed to the panel — a tangible,
+physical takeaway that reinforces the project's professionalism.
+• Button ID: export-report-btn
+• Output: triggers dcc.Download component with filename: FCM_Report_{date}_{bank}.pdf
+• PDF layout: A4, black header bar, project name, institution, date
+• Sections: all 6 report sections with proper typography, a risk gauge graphic, bank name prominently displayed
+• Footer: report generation timestamp, "Generated by Financial Contagion Monitor"
+• File saved to: reports/exports/ directory on server, then streamed to browser download
+Section 21 — Feature 10: Crisis Comparison Mode
+A two-date comparison view that shows the dashboard state side-by-side for two selected dates. Primarily
+intended for demo use to show the panel how dramatically conditions changed between, say, 2020-03-14 (day
+before COVID peak) and 2020-03-15 (COVID peak). Takes approximately 2-3 hours to implement once the
+single-date view is working — it is simply rendering two DayResult objects side by side.
+• Activation: "Compare Mode" button in sidebar
+• Two date pickers appear: "Date A" and "Date B"
+• Layout splits horizontally: left panel = Date A state, right panel = Date B state
+• Each panel shows: 3D network (smaller, not interactive), SRI value, top 3 risks, KPI cards
+• Delta indicators: arrows showing increase/decrease between A and B for each KPI
+• Best demo combination: 2020-03-14 vs 2020-03-15 — most dramatic possible contrast
+Section 22 — Feature 11: Network Health Splash Screen
+Immediately after successful login and before the full dashboard loads, a 3-second splash screen displays the
+current network health status in large text. This creates immediate dramatic impact and sets the tone for the demo.
+The splash screen fades out after 3 seconds and the full dashboard loads underneath.
+• RBI user sees: all 33 banks listed with current vulnerability color (green/amber/red)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 33
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+• Admin user (SBI etc) sees: their bank name large, current SRI, their top 3 exposed connections
+• SubAdmin user sees: their bank name, current vulnerability score, and one sentence status
+• Status messages: "SYSTEM: STABLE", "SYSTEM: ELEVATED RISK", "SYSTEM: CRITICAL — MONITOR
+CLOSELY"
+• Splash screen implementation: dcc.Loading wrapper around main content with custom overlay component
+Section 23 — Feature 12: Live Market Status Indicator
+• Location: top right of header bar
+• Components: colored dot + text + timestamp
+• MARKET: OPEN (green dot) — shown between 9:15 AM and 3:30 PM IST on weekdays
+• MARKET: CLOSED (red dot) — shown outside trading hours
+• MARKET: WEEKEND (grey dot) — shown on Saturdays and Sundays
+• Timestamp: "Last updated: HH:MM:SS IST" — updated on every yfinance poll
+• In Historical Mode: badge reads "HISTORICAL REPLAY — {selected date}" in amber
+• Implementation: small Dash callback on the live-update-interval, checks datetime.now() IST
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 34
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART V — MODULE-BY-MODULE
+IMPLEMENTATION
+Section 24 — main.py — Master Orchestrator
+main.py is the single entry point for the data pipeline. It must be run ONCE before starting the dashboard. It does
+not start the dashboard — dashboard/app.py does that separately. main.py's sole job is to produce the 6 output
+files that all other modules depend on.
+main.py Execution Flow
+# Step 1: Load and merge CSV data
+loader = RealDataLoader("data/raw/")
+df = loader.load_from_parts() # merges, injects, saves banks_daily_data.csv
+print(f"[OK] banks_daily_data.csv: {len(df)} rows")
+# Step 2: Validate COVID spike
+covid = df[df["date"]=="2020-03-15"]["vulnerability_label_injected"].mean()
+assert covid > 0.85, f"COVID spike validation failed: {covid}"
+print(f"[OK] COVID spike validated: {covid:.3f}")
+# Step 3: Build graph
+builder = GraphBuilder(df)
+graph = builder.build_graph_from_real_data()
+torch.save(graph, "data/raw/graph.pt")
+builder.save_node_mapping("data/raw/node_mapping.csv")
+print(f"[OK] graph.pt: {graph.x.shape[0]} nodes, {graph.edge_index.shape[1]} edges")
+# Step 4: Train GNN
+trainer = GNNTrainer(graph)
+auc = trainer.train(epochs=200)
+print(f"[OK] GNN trained: AUC = {auc:.4f}")
+assert auc >= 0.80, f"AUC below target: {auc}"
+# Step 4b: Pre-compute SRI series for all 3653 days
+sri_rows = []
+for date in sorted(df["date"].unique()):
+day_df = df[df["date"] == date]
+weights = day_df["total_assets_usd_bn"].values
+vulns = day_df["vulnerability_label_injected"].values
+sri_rows.append({"date": date,
+"sri": round(float(np.average(vulns, weights=weights)), 6)})
+pd.DataFrame(sri_rows).to_csv("data/raw/sri_series.csv", index=False)
+print(f"[OK] sri_series.csv: {len(sri_rows)} rows")
+# Step 5: Initialize security (creates users.db if not exists)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 35
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+auth = AuthManager("data/security/users.db")
+auth.initialize_all_users() # creates all 35 users from credentials config
+print(f"[OK] users.db initialized: 35 users")
+# Step 6: Initialize cache DB
+cache = LiveCache("data/cache.db")
+cache.initialize()
+print("[OK] cache.db initialized")
+print("\n[READY] Run: python dashboard/app.py")
+Section 24b — CRISIS_EVENTS Data Structure
+CRISIS_EVENTS is a module-level constant defined in src/data/loader.py. It is imported by the ReplayEngine (to
+detect active crises), the EarlyWarningDetector (to cross-reference EWS signals with known events), and the
+dashboard (to render the crisis banner). It must be defined BEFORE the RealDataLoader class in loader.py.
+from collections import namedtuple
+CrisisEvent = namedtuple("CrisisEvent", [
+"name", "start", "peak_date", "end", "severity",
+"affected_banks" # list of bank_short strings, or ["ALL"]
+])
+CRISIS_EVENTS = [
+CrisisEvent("China Yuan Devaluation",
+"2015-08-11", "2015-08-24", "2015-09-15", 0.35,
+["Axis","ICICI","HDFC","Kotak","IndusInd"]),
+CrisisEvent("Demonetization",
+"2016-11-08", "2016-11-15", "2016-12-31", 0.60, ["ALL"]),
+CrisisEvent("IL&FS; Crisis",
+"2018-09-21", "2018-10-01", "2018-11-30", 0.55,
+["BoB","BoI","Canara","Central","IDBI","PNB","Union"]),
+CrisisEvent("Yes Bank Stress",
+"2019-03-05", "2019-09-01", "2020-03-04", 0.45,
+["Yes","RBL","IndusInd"]),
+CrisisEvent("Yes Bank Moratorium",
+"2020-03-05", "2020-03-05", "2020-03-13", 0.75, ["Yes"]),
+CrisisEvent("COVID-19 PANDEMIC",
+"2020-03-15", "2020-03-15", "2020-06-30", 0.92, ["ALL"]),
+CrisisEvent("Second COVID Wave",
+"2021-04-01", "2021-04-15", "2021-05-31", 0.50, ["ALL"]),
+CrisisEvent("RBI Rate Hike Stress",
+"2022-05-04", "2022-06-08", "2022-09-30", 0.42,
+["IDFC","IndusInd","Kotak","AU SFB","Equitas","Ujjivan"]),
+CrisisEvent("SVB Global Contagion",
+"2023-03-10", "2023-03-13", "2023-04-15", 0.32,
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 36
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+["AU SFB","Equitas","Ujjivan","CSB","CUB"]),
+]
+def get_active_crisis(date_str: str):
+"""Returns CrisisEvent if date falls within any crisis window, else None"""
+for crisis in CRISIS_EVENTS:
+if crisis.start <= date_str <= crisis.end:
+return crisis
+return None
+Section 25 — src/data/loader.py — RealDataLoader
+RealDataLoader is the most critical module in the entire system. Everything downstream depends on it producing
+the correct 1,205,490-row dataframe with all 35 columns. It must be implemented first (Person 1, Week 2) and
+validated exhaustively before Person 2 and Person 3 can proceed.
+Class Interface
+class RealDataLoader:
+def __init__(self, data_dir: str)
+def load_from_parts(self) -> pd.DataFrame
+# Reads both CSVs, merges, injects, saves, returns df
+def _build_date_column(self, df) -> pd.DataFrame
+# Creates date string from day/month/year columns
+def _inject_crisis_markers(self, df) -> pd.DataFrame
+# Adds vulnerability_label_injected, distress_event_injected, etc.
+def _add_bank_metadata(self, df) -> pd.DataFrame
+# Adds bank_type (core/periphery) and bank_short columns
+def get_daily_snapshot(self, date: str) -> List[BankSnapshot]
+# Returns list of 33 BankSnapshot objects for a given date
+def get_sri_series(self, start: str, end: str) -> pd.DataFrame
+# Returns daily SRI values for date range — for chart
+def get_date_range(self) -> Tuple[str, str]
+# Returns (min_date, max_date) in the dataset
+BankSnapshot Namedtuple
+from collections import namedtuple
+BankSnapshot = namedtuple("BankSnapshot", [
+"institution_id", "bank_short", "bank_type",
+"date", "tier1_capital_ratio", "total_capital_ratio",
+"leverage_ratio", "lcr", "nsfr", "npl_ratio",
+"cds_spread_bps", "equity_volatility_30d", "beta_to_financials",
+"interbank_borrowing_ratio", "interbank_exposure_ratio",
+"total_assets_usd_bn", "capital_buffer", "eigenvector_centrality",
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 37
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+"vulnerability_label_injected", "distress_event_injected", "roe"
+])
+DayResult Dataclass
+from dataclasses import dataclass
+@dataclass
+class DayResult:
+date: str
+snapshots: List[BankSnapshot] # always 33 items
+sri: float # Systemic Risk Index [0,1]
+sri_ci_low: float # 95% CI lower bound
+sri_ci_high: float # 95% CI upper bound
+top_risks: List[BankSnapshot] # top 5 by vulnerability
+crisis_active: bool
+crisis_name: str # e.g. "COVID-19 PANDEMIC"
+ews_level: str # "NORMAL"/"ELEVATED"/"CRITICAL"
+data_mode: str # "historical" or "live"
+Section 26 — src/data/live_loader.py — LiveDataLoader
+LiveDataLoader fetches real NSE stock data via yfinance and maps it to the BankSnapshot format that all
+downstream modules expect. It maintains a 5-minute cache to avoid rate limiting. It always returns a DayResult
+with data_mode="live".
+Class Interface
+class LiveDataLoader:
+TICKER_MAP = {
+"State Bank of India (SBI)": "SBIN.NS",
+"HDFC Bank": "HDFCBANK.NS",
+"ICICI Bank": "ICICIBANK.NS",
+... (all 33 banks)
+}
+POLL_INTERVAL_SECONDS = 300 # 5 minutes
+def __init__(self, cache: LiveCache, base_loader: RealDataLoader)
+def get_current(self) -> DayResult
+# Returns DayResult with live data. Uses cache if < 5min old.
+def _fetch_all_tickers(self) -> Dict[str, dict]
+# Fetches yfinance data for all 33 tickers in parallel
+def _map_signals_to_features(self, ticker_data, base_snapshot) -> BankSnapshot
+# Applies stock signal -> feature mapping table
+def _is_market_open(self) -> bool
+# Checks if NSE is currently trading
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 38
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+def _get_base_snapshot(self, bank_name: str) -> BankSnapshot
+# Gets last known structural features from CSV as baseline
+NOTE: LiveDataLoader uses ThreadPoolExecutor to fetch all 33 tickers in parallel. Sequential fetching would take ~30
+seconds. Parallel fetching takes ~3-4 seconds. Max workers = 10. Add a 0.1 second sleep between batches to avoid
+rate limit spikes.
+Section 27 — src/data/cache.py — LiveCache
+class LiveCache:
+def __init__(self, db_path: str)
+def initialize(self) # creates cache table if not exists
+def get(self, ticker: str) -> Optional[dict]
+# Returns cached data if < POLL_INTERVAL_SECONDS old, else None
+def set(self, ticker: str, bank_name: str, data: dict)
+# Stores ticker data with current timestamp
+def is_stale(self, ticker: str) -> bool
+# Returns True if no data or data > 24 hours old
+def get_last_update(self, ticker: str) -> Optional[str]
+# Returns ISO timestamp of last successful fetch
+Section 28 — src/graph/builder.py — GraphBuilder
+GraphBuilder constructs the PyTorch Geometric Data object from the merged dataframe. It computes average
+feature values per bank across all dates, then builds the edge index based on the interbank network structure.
+Edge Construction Rules
+• Core-to-Core edges: all 10 bidirectional edges between 5 core banks (fully connected core subgraph)
+• Core-to-Periphery edges: each periphery bank connects to 1-3 core banks based on asset size
+I Total assets > $50Bn: connects to 3 core banks (SBI, HDFC + 1 more by exposure)
+I Total assets $10-50Bn: connects to 2 core banks
+I Total assets < $10Bn: connects to 1 core bank (closest by interbank_exposure_ratio)
+• Periphery-to-Periphery edges: NO direct connections (prevents spaghetti, reflects reality)
+• Edge attributes: [interbank_exposure_ratio_src, interbank_borrowing_ratio_src] for each edge
+• Result: approximately 70-80 edges total for 33 nodes
+3D Node Position Computation
+The 3D network visualization requires fixed (x, y, z) positions per node computed once at graph build time and
+stored. Per-tick drift is added in the callback, not here. Add build_3d_positions() to GraphBuilder:
+def build_3d_positions(self) -> Dict[str, tuple]:
+"""Compute 3D spring layout positions for all 33 bank nodes"""
+import networkx as nx
+G = nx.Graph()
+G.add_nodes_from(self.bank_names)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 39
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+for src, dst in self.edge_list:
+G.add_edge(src, dst)
+# 2D spring layout then add Z from eigenvector centrality
+pos_2d = nx.spring_layout(G, seed=42, k=2.0)
+centrality = nx.eigenvector_centrality(G, max_iter=500)
+pos_3d = {}
+for bank in self.bank_names:
+x, y = pos_2d[bank]
+z = centrality.get(bank, 0.5) * 2.0 # high centrality = higher Z
+pos_3d[bank] = (float(x), float(y), float(z))
+return pos_3d
+# Per-tick drift applied in callbacks.py build_3d_network():
+# tick = n_intervals from dcc.Interval
+# rng = np.random.default_rng(seed=tick)
+# x_drift = rng.uniform(-0.12, 0.12)
+# y_drift = rng.uniform(-0.12, 0.12)
+# z_drift = rng.uniform(-0.06, 0.06)
+# camera eye.x = 1.5 + 0.1 * sin(tick * 0.02)
+# camera eye.y = 1.5 + 0.1 * cos(tick * 0.02)
+NOTE: Positions are saved alongside graph.pt as data/raw/node_positions.json (dict of {bank_name: [x, y, z]}). The
+dashboard loads this once at startup. Add node_positions.json to the file tree and to
+GraphBuilder.build_graph_from_real_data() output.
+Section 29 — src/simulation/contagion.py — ContagionSimulator
+ContagionSimulator implements a directed cascade model where financial stress propagates from a shocked bank
+to its network neighbors based on exposure weights and current vulnerability states. The primary propagation
+channels are interbank_borrowing_ratio (who borrowed from whom) and interbank_exposure_ratio (who is
+exposed to whom).
+Class Interface
+class ContagionSimulator:
+def __init__(self, graph: nx.DiGraph, bank_metadata: dict)
+def run(self, shock_bank: str, magnitude: float,
+shock_type: str, n_steps: int = 3) -> CascadeResult
+def _apply_shock(self, snapshot: BankSnapshot, magnitude, shock_type) -> BankSnapshot
+def _propagate_step(self, affected: dict, step: int) -> dict
+# One step of cascade: for each affected bank, propagate to neighbors
+# propagated_loss = magnitude * exposure_weight * (1 - neighbor_capital_buffer)
+def get_dsib_exposure(self, cascade: CascadeResult) -> List[str]
+# Returns list of D-SIBs in cascade chain
+CascadeResult Dataclass
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 40
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+@dataclass
+class CascadeResult:
+origin_bank: str
+shock_type: str
+magnitude: float
+steps: List[CascadeStep] # one per propagation step
+dsib_affected: List[str]
+rbi_intervention_required: bool
+estimated_injection_cr: float # in Rs Crore
+total_banks_affected: int
+Section 30 — src/simulation/montecarlo.py —
+MonteCarloStressTester
+MonteCarloStressTester runs 1000+ iterations of the contagion simulation with randomized parameter variations to
+produce confidence intervals for the Systemic Risk Index. The 95% CI on SRI is the key output used by the LLM
+report and the dashboard KPI cards.
+Varied Parameters across 1000 runs
+• Shock magnitude: uniform random [shock_base * 0.7, shock_base * 1.3]
+• Recovery speed: uniform random [0.03, 0.15] — how fast banks recover each day
+• Contagion amplifier: normal distribution mean=1.0, std=0.2 — market panic multiplier
+• Exposure randomization: +/- 15% on all interbank_exposure_ratio values
+Key Outputs
+@dataclass
+class MCResult:
+sri_distribution: np.ndarray # 1000 SRI values
+sri_mean: float
+sri_ci_low: float # 2.5th percentile
+sri_ci_high: float # 97.5th percentile
+recovery_rate: float # avg days until SRI < 0.5
+p_dsib_affected: float # probability D-SIB enters cascade
+worst_case_sri: float # 99th percentile
+Section 31 — src/gnn/model.py — FinancialGCN
+import torch
+import torch.nn.functional as F
+from torch_geometric.nn import GCNConv
+class FinancialGCN(torch.nn.Module):
+def __init__(self, in_channels=14, hidden=64, hidden2=32, out=2):
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 41
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+super().__init__()
+self.conv1 = GCNConv(in_channels, hidden)
+self.conv2 = GCNConv(hidden, hidden2)
+self.conv3 = GCNConv(hidden2, out)
+self.dropout = torch.nn.Dropout(0.3)
+def forward(self, x, edge_index):
+x = F.relu(self.conv1(x, edge_index))
+x = self.dropout(x)
+x = F.relu(self.conv2(x, edge_index))
+x = self.dropout(x)
+x = self.conv3(x, edge_index)
+return F.log_softmax(x, dim=1)
+The model uses 3 GCN convolution layers with ReLU activation and dropout (p=0.3) for regularization. Input: node
+feature matrix [33, 14]. Output: log-softmax probabilities [33, 2] for classes [safe, vulnerable]. The model is trained
+with NLLLoss and Adam optimizer (lr=0.01, weight_decay=5e-4). Target AUC >= 0.80 on 20% held-out validation
+set.
+Section 32 — src/gnn/trainer.py — GNN Training Pipeline
+GNNTrainer 
+handles 
+the 
+full 
+training 
+loop: 
+loading 
+graph.pt, 
+creating 
+train/val 
+split 
+based 
+on
+vulnerability_label_injected from the CSV (banks with avg injected label > 0.5 are positive class), training for 200
+epochs, computing AUC, and saving the best model checkpoint.
+class GNNTrainer:
+def __init__(self, graph_path="data/raw/graph.pt", labels_path="data/raw/")
+def train(self, epochs=200, lr=0.01) -> float # returns best AUC
+def _create_labels(self) -> torch.Tensor
+# Label = 1 if bank has avg vulnerability_label_injected > 0.5
+# Ensures Yes Bank = 1, all D-SIBs during crisis = 1
+def _train_epoch(self, model, optimizer, data, train_mask) -> float
+def _evaluate(self, model, data, val_mask) -> float # returns AUC
+def save_model(self, path="data/raw/gnn_model.pt")
+Early Stopping Implementation — Add to trainer.py
+With only 33 nodes, the GNN can begin memorizing the training set after ~150 epochs. Early stopping prevents
+this without needing to tune a fixed epoch count. The following block replaces the fixed epoch loop in
+GNNTrainer.train():
+best_auc = 0.0
+best_epoch = 0
+patience = 20 # stop if no improvement for 20 epochs
+no_improve_count = 0
+for epoch in range(max_epochs): # max_epochs = 200
+train_loss = self._train_epoch(model, optimizer, data, train_mask)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 42
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+val_auc = self._evaluate(model, data, val_mask)
+if val_auc > best_auc:
+best_auc = val_auc
+best_epoch = epoch
+no_improve_count = 0
+self.save_model() # save best checkpoint
+else:
+no_improve_count += 1
+if no_improve_count >= patience:
+print(f"Early stop at epoch {epoch} — best AUC {best_auc:.4f} at epoch {best_epoch}")
+break
+# Always load best checkpoint before returning
+model.load_state_dict(torch.load("data/raw/gnn_model.pt"))
+return best_auc
+NOTE: The saved model file is gnn_model.pt in data/raw/. This file is loaded by the explainer and by the Dash app at
+startup. If training is re-run, it overwrites the previous best checkpoint. Add data/raw/gnn_model.pt to .gitignore — it is
+a binary file and should not be committed.
+Section 33 — src/gnn/explainer.py — GNNBankExplainer
+GNNBankExplainer provides feature importance scores per bank using gradient-based explanation. For any given
+bank, it computes which of the 14 input features contributed most to the model's vulnerability prediction. The
+explain_bank() method must return "CRITICAL" for Yes Bank and "NPL_RATIO" as the top feature (since Yes
+Bank's NPA spiral is the historical reason for its distress).
+class GNNBankExplainer:
+def __init__(self, model, graph, feature_names)
+def explain_bank(self, bank_name: str) -> ExplainerResult
+@dataclass
+class ExplainerResult:
+bank_name: str
+risk_level: str # "SAFE"/"LOW"/"MODERATE"/"HIGH"/"CRITICAL"
+vulnerability_score: float
+top_features: List[Tuple[str, float]] # [(feature_name, importance), ...]
+explanation_text: str # human-readable summary for report
+Section 34 — src/replay/engine.py — ReplayEngine
+ReplayEngine loads the full 1.2M row dataframe into memory and provides seek/step operations. In Historical
+Mode, it is the primary data source for the dashboard. In Live Mode, it is used only for the historical benchmark
+panel in the contradiction split view.
+class ReplayEngine:
+def __init__(self, loader: RealDataLoader, mc: MonteCarloStressTester,
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 43
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+ews: EarlyWarningDetector)
+def load(self) # loads full dataframe, indexes by date
+def seek(self, date: str) -> DayResult
+# Returns DayResult for given date. Snaps to nearest if weekend.
+def step(self, direction: int = 1) -> DayResult
+# direction=1: next day, direction=-1: previous day
+def jump_to_crisis(self, crisis_name: str) -> DayResult
+# Jumps to peak date of named crisis
+def get_available_dates(self) -> List[str]
+def _compute_sri(self, snapshots: List[BankSnapshot]) -> float
+# SRI = weighted avg of vulnerability scores, weights = total_assets_usd_bn
+Section 35 — src/ews/detector.py — EarlyWarningDetector
+EarlyWarningDetector implements a multi-threshold early warning system that monitors the rolling 7-day trend in
+SRI and individual bank metrics. It fires warning level changes before a crisis reaches peak severity — the demo
+requirement is that EWS fires ELEVATED or CRITICAL before 2020-03-15 (COVID peak) when seeking to
+2020-02-14.
+class EarlyWarningDetector:
+THRESHOLDS = {
+"NORMAL": {"sri": 0.0, "npl": 0.08, "cds": 150},
+"ELEVATED": {"sri": 0.45, "npl": 0.12, "cds": 250},
+"CRITICAL": {"sri": 0.65, "npl": 0.18, "cds": 400},
+}
+def update(self, day_result: DayResult) -> str # returns new level
+def get_triggered_thresholds(self) -> List[str]
+def get_trend(self, window=7) -> str # "RISING"/"FALLING"/"STABLE"
+Section 36 — src/security/auth.py — 10-Layer Security Stack
+auth.py implements the complete OWASP Top 10 compliant security stack. All 10 layers are active simultaneously
+— not a checklist but a live defense-in-depth system.
+Layer
+OWASP
+Implementation
+1. Injection Prevention
+A03:2021
+All SQL queries use parameterized statements via sqlite3 ? placeholders. Zero
+string concatenation in SQL.
+2. Broken Authentication
+A07:2021
+bcrypt password hashing (cost=12). JWT tokens signed with HS256, 12-hour
+expiry. Session IDs as UUID4.
+3. Sensitive Data
+Exposure
+A02:2021
+Passwords never logged. JWT secrets in .env (never hardcoded). .gitignore
+excludes .env and users.db.
+4. Broken Access Control
+A01:2021
+Every API endpoint checks JWT role. Callbacks check role before returning
+data. DB role column enforced.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 44
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Layer
+OWASP
+Implementation
+5. Security
+Misconfiguration
+A05:2021
+CORS restricted to ALLOWED_ORIGINS list. Debug mode disabled in
+production. No stack traces to client.
+6. XSS Prevention
+A03:2021
+All user inputs sanitized with html.escape(). Dash handles most XSS prevention
+natively. No innerHTML injection.
+7. Rate Limiting
+A04:2021
+Login endpoint: 5 attempts per 15 minutes per IP. Account lockout: 5 failed
+logins locks account for 15 min.
+8. Brute Force Protection
+A07:2021
+Failed login counter per username in DB. Exponential backoff: lockout = 15min *
+2^(n_lockouts - 1).
+9. Audit Logging
+A09:2021
+Hash-chained audit.log: each entry includes SHA256(prev_entry + current).
+Tamper detection on startup.
+10. Insecure
+Deserialization
+A08:2021
+JWT payload validated with pyjwt signature verification. No pickle usage
+anywhere. JSON only for serialization.
+Section 37 — src/security/roles.py — Role Enforcement
+from functools import wraps
+def require_role(*allowed_roles):
+"""Decorator for Flask/Dash server routes"""
+def decorator(f):
+@wraps(f)
+def wrapper(*args, **kwargs):
+token = request.headers.get("Authorization","").replace("Bearer ","")
+payload = auth.verify_token(token)
+if not payload: return {"error": "Unauthorized"}, 401
+if payload["role"] not in allowed_roles:
+return {"error": "Forbidden"}, 403
+return f(*args, **kwargs, jwt_payload=payload)
+return wrapper
+return decorator
+# Usage:
+@require_role("SUPERADMIN")
+def force_alert(): ...
+@require_role("SUPERADMIN", "ADMIN")
+def run_shock_simulation(): ...
+Section 38 — src/alerts/manager.py — AlertManager
+class AlertManager:
+def __init__(self, db_path: str, ews: EarlyWarningDetector)
+def check_and_fire(self, day_result: DayResult, mode: str)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 45
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+# mode must be "live" to fire real alerts
+# Checks all 33 bank snapshots against SEVERITY thresholds
+# Creates alert records for any that breach thresholds
+def get_alerts(self, bank_name: str, since: str) -> List[Alert]
+# Returns unacknowledged alerts for bank since timestamp
+def get_all_alerts(self) -> List[Alert] # SUPERADMIN only
+def acknowledge(self, alert_id: int, bank_name: str) -> bool
+# Marks alert acknowledged. Verifies bank_name matches target_bank.
+def force_alert(self, target_bank: str, message: str, severity: str)
+# SUPERADMIN-only: manually inject alert for any bank
+Section 39 — src/reports/generator.py — ReportGenerator
+class ReportGenerator:
+def __init__(self, llm: OllamaClient, contagion: ContagionSimulator,
+mc: MonteCarloStressTester, explainer: GNNBankExplainer,
+ews: EarlyWarningDetector)
+def generate(self, day_result: DayResult, cascade: CascadeResult=None) -> ReportResult
+def _extract_data(self, day_result, cascade) -> dict # all computed data
+def _build_prompt(self, data: dict) -> str
+def _template_fallback(self, data: dict) -> str # if Ollama unavailable
+@dataclass
+class ReportResult:
+text: str
+sections: dict # {section_name: section_text}
+generated_by: str # "ollama" or "template"
+model_used: str
+generated_at: str
+data_snapshot: dict # all input data for PDF export
+Section 40 — src/reports/llm_client.py — OllamaClient
+class OllamaClient:
+BASE_URL = "http://localhost:11434"
+DEFAULT_MODEL = "llama3.2:3b" # override with "mistral:7b" if 16GB RAM
+def __init__(self, model: str = DEFAULT_MODEL)
+def is_available(self) -> bool
+# GET /api/tags — returns True if Ollama is running
+def generate(self, system: str, user: str, max_tokens: int = 600) -> str
+# POST /api/generate with stream=False
+# Returns response text or raises OllamaUnavailableError
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 46
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+def get_model_name(self) -> str
+Section 41 — src/reports/pdf_export.py — PDFExporter
+class PDFExporter:
+def export(self, report: ReportResult, day_result: DayResult,
+output_path: str) -> str # returns file path
+def _build_story(self, report, day_result) -> list
+# Builds reportlab Platypus story with:
+# - Black header with project name and bank name
+# - Crisis severity badge
+# - 6 report sections with typography
+# - Risk metrics table (SRI, CI, top banks)
+# - Contagion chain table
+# - Footer with generation timestamp
+Section 41b — src/gnn/inference.py — GNNInferenceEngine
+This is a critical missing piece. The GNN is trained once by trainer.py and saved as gnn_model.pt. But the
+dashboard needs to run live GNN inference on every DayResult to get per-bank vulnerability probabilities.
+GNNInferenceEngine handles this — it loads the saved model at startup and provides a predict() method that the
+ReplayEngine and LiveDataLoader call when building a DayResult. This file must be created alongside model.py
+and explainer.py.
+class GNNInferenceEngine:
+def __init__(self, model_path="data/raw/gnn_model.pt",
+graph_path="data/raw/graph.pt"):
+self.graph = torch.load(graph_path)
+self.model = FinancialGCN()
+self.model.load_state_dict(torch.load(model_path,
+map_location="cpu"))
+self.model.eval()
+def predict(self, snapshots: List[BankSnapshot]) -> Dict[str, float]:
+"""Returns {bank_name: vulnerability_probability} for all 33 banks"""
+# Build feature matrix from current snapshots
+node_mapping = pd.read_csv("data/raw/node_mapping.csv")
+x = self._snapshots_to_tensor(snapshots, node_mapping)
+with torch.no_grad():
+log_probs = self.model(x, self.graph.edge_index)
+probs = torch.exp(log_probs) # convert log_softmax to probs
+# probs shape: [33, 2] — col 0=safe, col 1=vulnerable
+vuln_probs = probs[:, 1].numpy()
+return {row.bank_name: float(vuln_probs[row.matrix_index])
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 47
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+for _, row in node_mapping.iterrows()}
+def _snapshots_to_tensor(self, snapshots, node_mapping) -> torch.Tensor:
+"""Maps 33 BankSnapshots to [33, 14] feature tensor in correct node order"""
+FEATURE_ORDER = [ # must match feature_names.txt exactly
+"tier1_capital_ratio","total_capital_ratio","leverage_ratio",
+"lcr","nsfr","npl_ratio","cds_spread_bps",
+"equity_volatility_30d","interbank_borrowing_ratio",
+"interbank_exposure_ratio","network_degree",
+"eigenvector_centrality","gsib_score","capital_buffer"
+]
+snap_dict = {s.institution_id: s for s in snapshots}
+x = torch.zeros(33, 14)
+for _, row in node_mapping.iterrows():
+s = snap_dict[row.bank_name]
+x[row.matrix_index] = torch.tensor(
+[getattr(s, f) for f in FEATURE_ORDER], dtype=torch.float32)
+return x
+NOTE: GNNInferenceEngine is instantiated ONCE in app.py at startup alongside ReplayEngine. The
+DayResult.top_risks list is built using GNNInferenceEngine.predict() scores, NOT just the raw
+vulnerability_label_injected from the CSV. This ensures the GNN is actually used at inference time, not just at training
+time.
+Section 42 — dashboard/app.py
+import dash
+from dashboard.layout import build_layout
+from dashboard.callbacks import register_callbacks
+from src.security.auth import AuthManager
+app = dash.Dash(__name__, suppress_callback_exceptions=True,
+external_stylesheets=["assets/style.css"])
+server = app.server # Flask server for API routes
+# Initialize all modules
+auth = AuthManager("data/security/users.db")
+replay_engine = ReplayEngine(...)
+live_loader = LiveDataLoader(...)
+alert_manager = AlertManager(...)
+report_generator = ReportGenerator(...)
+app.layout = build_layout()
+register_callbacks(app, replay_engine, live_loader, alert_manager, report_generator, auth)
+if __name__ == "__main__":
+app.run(debug=False, host="0.0.0.0", port=8050)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 48
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+NOTE: host="0.0.0.0" is critical for the multi-screen alert demo. It binds to all network interfaces, allowing other laptops
+on the same WiFi/LAN to access the dashboard at http://:8050. Without this, only localhost can connect.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 49
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Flask API Route Registration — Required in app.py
+The alert polling and login endpoints are Flask routes registered on `app.server`. These must be added in app.py
+after `server = app.server`. Without these routes, the 3-second alert polling callback has nothing to call.
+from flask import request, jsonify
+@server.route("/api/login", methods=["POST"])
+def api_login():
+data = request.get_json()
+result = auth.login(data["username"], data["password"],
+request.remote_addr)
+if result["success"]:
+return jsonify({"token": result["token"]}), 200
+return jsonify({"error": result["error"]}), 401
+@server.route("/api/alerts", methods=["GET"])
+def api_get_alerts():
+token = request.headers.get("Authorization","").replace("Bearer ","")
+payload = auth.verify_token(token)
+if not payload: return jsonify([]), 401
+since = request.args.get("since", "2000-01-01")
+alerts = alert_manager.get_alerts(payload["bank_name"], since)
+return jsonify([a.__dict__ for a in alerts]), 200
+@server.route("/api/acknowledge-alert", methods=["POST"])
+def api_acknowledge():
+token = request.headers.get("Authorization","").replace("Bearer ","")
+payload = auth.verify_token(token)
+if not payload: return jsonify({}), 401
+data = request.get_json()
+ok = alert_manager.acknowledge(data["alert_id"], payload["bank_name"])
+return jsonify({"ok": ok}), 200
+@server.route("/api/force-alert", methods=["POST"])
+@require_role("SUPERADMIN")
+def api_force_alert(jwt_payload):
+data = request.get_json()
+alert_manager.force_alert(data["target_bank"],
+data["message"], data["severity"])
+return jsonify({"ok": True}), 200
+DATA_MODE — Per-Session via dcc.Store (Critical Architecture Fix)
+DATA_MODE must NOT be a server-side global variable. With multiple users logged in simultaneously, a global
+variable means if the RBI user switches to Live Mode, every other user also switches — breaking all historical
+replay sessions. DATA_MODE must be stored in dcc.Store("data-mode-store") which is client-side per browser
+tab. Every callback that needs the current mode reads it from State("data-mode-store","data"). The server itself is
+stateless with respect to mode — it processes whatever mode each client sends.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 50
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+NOTE: This is the correct pattern: dcc.Store(id="data-mode-store", data="historical", storage_type="session").
+storage_type="session" means it persists across page refreshes but clears when the tab closes. Never use a global
+Python variable for per-user state in a multi-user Dash app.
+Section 43 — dashboard/layout.py — UI Layout
+layout.py builds the complete Dash HTML structure. It is structured as a function build_layout() that returns the root
+html.Div. Role-specific content is handled dynamically in callbacks — the layout function builds the full structure
+and callbacks show/hide sections based on JWT role.
+Layout Sections — In Order
+Section
+Component IDs
+Description
+Login Page
+login-page, username-input,
+password-input, login-btn, login-error
+Full-screen login with project branding
+Alert Overlay
+alert-overlay, alert-modal, alert-title,
+alert-message, ack-btn
+Hidden by default — activated by alert callback
+Splash Screen
+splash-screen, splash-status,
+splash-banks-list
+3-second post-login health summary
+Header Bar
+header-bank-name, mode-toggle,
+market-status-badge, logout-btn
+Always visible — bank name, mode toggle, status
+KPI Row
+kpi-date, kpi-sri, kpi-collapse-pct,
+kpi-stressed, kpi-day-count
+5 metric cards — update on every date change
+Crisis/EWS Banners
+crisis-banner, ews-banner
+Red/amber banners shown when active
+3D Network
+network-graph, clear-selection-btn,
+compare-mode-btn
+3D Scatter3d — main visualization
+AI Report Panel
+report-output, generate-report-btn,
+export-report-btn, report-spinner
+LLM report display + export
+SRI Trend Chart
+sri-chart
+Line chart with crisis annotations and threshold lines
+Top Risk Table
+top-risk-table
+5 rows — top at-risk banks by vulnerability score
+All Banks Table
+all-banks-table
+33 rows — full bank status with distress highlighting
+Sidebar
+date-picker-single, step-back-btn,
+step-forward-btn, play-btn, speed-slider,
+shock-panel
+Replay controls + calendar + shock simulation
+Comparison Panel
+compare-panel, date-a-picker,
+date-b-picker, compare-left,
+compare-right
+Hidden until Compare Mode activated
+Contradiction Panel
+contradiction-panel, live-output,
+historical-benchmark
+Shown only in Live Mode
+Store Components
+session-store, current-day-result,
+data-mode-store, last-alert-ts
+dcc.Store components for client-side state
+Interval Components
+live-update-interval, alert-poll-interval
+Triggers for live updates (5min) and alert polling (3sec)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 51
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 44 — dashboard/callbacks.py — All Callbacks
+callbacks.py registers all Dash callback functions. There are approximately 18 major callbacks. They are organized
+into 5 groups: Authentication, Data Loading, Visualization, Interaction, and Real-time Updates.
+Callback
+Input
+Outputs
+Description
+on_login
+login-btn click
+session-store, login-page
+style, main-content style
+Validates credentials, issues JWT,
+shows splash
+on_splash_timeout
+splash-timer
+n_intervals
+splash-screen style
+Hides splash after 3 seconds
+on_date_select
+date-picker-single date
+network-graph, sri-chart, kpi-*,
+tables, banners
+Main data update on calendar date
+change
+on_step
+step-back-btn,
+step-forward-btn
+n_clicks
+date-picker-single date
+Steps replay forward/backward one
+day
+on_play
+play-btn n_clicks,
+speed-slider value
+play-interval disabled
+Starts/stops auto-play
+on_play_step
+play-interval
+n_intervals
+date-picker-single date
+Auto-advances date on interval
+on_node_click
+network-graph
+clickData
+network-graph figure,
+bank-stats-panel
+Chain highlight on node click
+on_clear_selection
+clear-selection-btn
+n_clicks
+network-graph figure
+Resets graph to full view
+on_run_shock
+run-shock-btn n_clicks
+network-graph, cascade-table,
+rbi-flag, kpi-row
+Runs ContagionSimulator, shows
+results
+on_mode_toggle
+data-mode-toggle
+value
+data-mode-store,
+market-status-badge,
+date-picker disabled
+Switches historical/live mode
+on_live_update
+live-update-interval
+n_intervals
+all main outputs
+Fetches live data, updates dashboard
+on_alert_poll
+alert-poll-interval
+n_intervals
+alert-overlay style, alert-modal
+children
+Checks for new alerts for current user
+on_acknowledge
+ack-btn n_clicks
+alert-overlay style
+Marks alert acknowledged in DB
+on_generate_report
+generate-report-btn
+n_clicks
+report-output, report-spinner
+style
+Calls ReportGenerator, shows result
+on_export_pdf
+export-report-btn
+n_clicks
+pdf-download
+Triggers PDF generation and
+download
+on_compare_mode
+compare-mode-btn
+n_clicks
+compare-panel style
+Shows/hides comparison panel
+on_compare_dates
+date-a-picker,
+date-b-picker dates
+compare-left, compare-right
+Updates comparison panels
+on_logout
+logout-btn n_clicks
+session-store, login-page style
+Clears session, returns to login
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 52
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 44b — Critical Implementation Details for callbacks.py
+1. JWT Login Flow — How Token Travels from Flask to dcc.Store
+This is the most commonly confused pattern in Dash apps. The login button does NOT directly call the Flask
+/api/login route via a Dash callback Output. Instead, the Dash callback makes a fetch() call from a
+clientside_callback, or uses a server-side callback with requests. The cleanest pattern for this project is a
+server-side callback that calls the auth module directly — no HTTP round trip needed since everything is in the
+same process.
+@app.callback(
+Output("session-store", "data"),
+Output("login-error", "children"),
+Output("login-page", "style"),
+Output("main-content", "style"),
+Input("login-btn", "n_clicks"),
+State("username-input", "value"),
+State("password-input", "value"),
+prevent_initial_call=True)
+def on_login(n_clicks, username, password):
+try:
+result = auth.login(username or "", password or "",
+request.remote_addr)
+if result["success"]:
+session_data = {
+"token": result["token"],
+"bank_name": result["bank_name"],
+"bank_short": result["bank_short"],
+"role": result["role"],
+"session_id": result["session_id"]
+}
+hide = {"display": "none"}
+show = {"display": "block"}
+return session_data, "", hide, show
+return {}, result["error"],
+{"display":"block"}, {"display":"none"}
+except Exception as e:
+return {}, f"System error: {str(e)}",
+{"display":"block"}, {"display":"none"}
+NOTE: from flask import request is valid inside Dash callbacks because Dash runs on Flask. request.remote_addr
+gives the client IP for rate limiting. session-store uses storage_type="session" so the JWT persists across page
+refreshes but clears when the browser tab closes. Never use storage_type="local" for JWT tokens.
+2. SRI Pre-Computation — Must Run in main.py
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 53
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+The SRI trend chart shows 3,653 daily SRI values (2015–2024). Computing SRI on-demand for the chart would
+require scanning 1.2M rows every time the chart renders — this would freeze the dashboard for 10-30 seconds.
+SRI must be pre-computed once in main.py and saved as data/raw/sri_series.csv. The ReplayEngine loads this at
+startup.
+# In main.py — Step 2b (add after data merge, before graph build):
+print("Pre-computing SRI series for all 3653 days...")
+sri_rows = []
+for date in sorted(df["date"].unique()):
+day_df = df[df["date"] == date]
+# Weighted average: weight = total_assets_usd_bn
+weights = day_df["total_assets_usd_bn"].values
+vulns = day_df["vulnerability_label_injected"].values
+sri = float(np.average(vulns, weights=weights))
+sri_rows.append({"date": date, "sri": round(sri, 6)})
+sri_df = pd.DataFrame(sri_rows)
+sri_df.to_csv("data/raw/sri_series.csv", index=False)
+print(f"[OK] sri_series.csv: {len(sri_df)} rows")
+# Verify COVID peak:
+covid_sri = sri_df[sri_df["date"]=="2020-03-15"]["sri"].values[0]
+assert covid_sri > 0.85, f"COVID SRI too low: {covid_sri}"
+print(f"[OK] COVID peak SRI: {covid_sri:.4f}")
+NOTE: Add data/raw/sri_series.csv to .gitignore — it is generated, not source. Add it to the file tree. The
+ReplayEngine.get_sri_series() method reads this file directly for the chart — it does NOT recompute from the 1.2M row
+dataframe. In Live Mode, the SRI chart appends the current live SRI to a rolling 30-day in-memory list.
+3. SQLite WAL Mode — Required for Multi-User Concurrent Access
+Without WAL (Write-Ahead Logging) mode, SQLite uses exclusive file locking. When three browser sessions
+simultaneously poll the alerts endpoint every 3 seconds, two of them will get "database is locked" errors. WAL
+mode allows multiple concurrent readers and one writer simultaneously. One line fix — add to every SQLite
+connection open:
+# In AuthManager.__init__, LiveCache.initialize, AlertManager.__init__:
+conn = sqlite3.connect(self.db_path)
+conn.execute("PRAGMA journal_mode=WAL") # ADD THIS LINE
+conn.execute("PRAGMA synchronous=NORMAL") # Performance + safety balance
+conn.commit()
+NOTE: WAL mode is persistent — set it once and it stays for the lifetime of the database file. Set it in every __init__
+that opens the DB (AuthManager, AlertManager, LiveCache) to guarantee it is always active regardless of which
+module creates the file first.
+4. Monte Carlo Background Threading — Prevents Dashboard Freeze
+Running 1000 Monte Carlo iterations in a Dash callback blocks the main thread for 2-5 seconds. During this time
+the entire dashboard is unresponsive. The solution is to run MC in a background thread and cache the result. The
+dashboard reads the cached result — it never calls MC synchronously.
+import threading
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 54
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+class MonteCarloStressTester:
+def __init__(self, ...):
+self._last_result: Optional[MCResult] = None
+self._lock = threading.Lock()
+self._running = False
+def run_async(self, snapshots, shock_bank, magnitude):
+"""Start MC run in background thread. Non-blocking."""
+if self._running: return # skip if already running
+self._running = True
+def _worker():
+result = self._run_sync(snapshots, shock_bank, magnitude)
+with self._lock:
+self._last_result = result
+self._running = False
+threading.Thread(target=_worker, daemon=True).start()
+def get_last_result(self) -> Optional[MCResult]:
+"""Callback reads this. Returns None if MC not yet complete."""
+with self._lock:
+return self._last_result
+In the dashboard callback: call mc.run_async() to start the computation, then immediately return the last cached
+result (even if slightly stale). The KPI cards show the CI from the last completed MC run. They update on the next
+callback cycle when the new result is ready. Show a small "Updating..." badge on the SRI CI display while _running
+is True.
+5. ContagionSimulator — DiGraph Construction Source
+The ContagionSimulator needs a directed weighted graph to propagate losses. It does NOT reload graph.pt — that
+is the GNN graph. It builds its own nx.DiGraph from the current DayResult snapshots on every run. This ensures
+simulation uses live/current exposure values, not the training-time averages stored in graph.pt.
+class ContagionSimulator:
+def __init__(self, node_mapping_path="data/raw/node_mapping.csv"):
+self.node_mapping = pd.read_csv(node_mapping_path)
+self.CORE_BANKS = ["State Bank of India (SBI)", "HDFC Bank",
+"ICICI Bank", "Axis Bank", "Kotak Mahindra Bank"]
+self.last_result: Optional[CascadeResult] = None
+def _build_digraph(self, snapshots: List[BankSnapshot]) -> nx.DiGraph:
+"""Build directed graph from current snapshot exposure values."""
+G = nx.DiGraph()
+snap_dict = {s.institution_id: s for s in snapshots}
+for s in snapshots:
+G.add_node(s.institution_id,
+vulnerability=s.vulnerability_label_injected,
+capital_buffer=s.capital_buffer,
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 55
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+total_assets=s.total_assets_usd_bn)
+# Core-core: bidirectional high-weight edges
+for i, b1 in enumerate(self.CORE_BANKS):
+for b2 in self.CORE_BANKS[i+1:]:
+w = (snap_dict[b1].interbank_exposure_ratio +
+snap_dict[b2].interbank_borrowing_ratio) / 2
+G.add_edge(b1, b2, weight=w)
+G.add_edge(b2, b1, weight=w)
+# Periphery -> nearest core bank(s)
+for s in snapshots:
+if s.institution_id in self.CORE_BANKS: continue
+# Connect to 1-3 core banks by exposure weight
+for core in self.CORE_BANKS[:2]: # min 2 connections
+w = s.interbank_borrowing_ratio
+G.add_edge(s.institution_id, core, weight=w)
+G.add_edge(core, s.institution_id, weight=w * 0.7)
+return G
+6. GNN Label Creation — Exact Logic in trainer.py
+The GNN needs binary labels (0=safe, 1=vulnerable) for training. These come from vulnerability_label_injected in
+the CSV, aggregated per bank. The exact threshold and logic must be specified or Claude Code will guess wrong.
+def _create_labels(self, df: pd.DataFrame,
+node_mapping: pd.DataFrame) -> torch.Tensor:
+"""
+Label = 1 (vulnerable) if a bank has:
+- mean vulnerability_label_injected > 0.40 across all dates, OR
+- max vulnerability_label_injected > 0.75 on any single date
+This ensures Yes Bank = 1 (high max due to moratorium)
+and D-SIBs during COVID = 1 (high mean across 2020)
+"""
+labels = torch.zeros(33, dtype=torch.long)
+for _, row in node_mapping.iterrows():
+bank_df = df[df["institution_id"] == row["bank_name"]]
+mean_vuln = bank_df["vulnerability_label_injected"].mean()
+max_vuln = bank_df["vulnerability_label_injected"].max()
+if mean_vuln > 0.40 or max_vuln > 0.75:
+labels[int(row["matrix_index"])] = 1
+# Sanity check: Yes Bank must be 1
+yes_idx = node_mapping[node_mapping["bank_name"]=="Yes Bank"]
+assert labels[int(yes_idx["matrix_index"].values[0])] == 1,\
+"Yes Bank must be labeled vulnerable — check injection"
+n_vulnerable = labels.sum().item()
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 56
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+print(f"[GNN Labels] {n_vulnerable}/33 banks labeled vulnerable")
+return labels
+7. Callback Error Handling — Universal Pattern
+Every Dash callback that touches data must have a try/except. An unhandled exception in a callback shows a red
+error overlay to the user and breaks the dashboard state. Apply this pattern to ALL callbacks in callbacks.py —
+especially on_date_select, on_live_update, on_run_shock, and on_generate_report.
+# Pattern to apply to every callback:
+@app.callback(...)
+def on_date_select(selected_date, session):
+try:
+if not selected_date or not session.get("token"):
+raise PreventUpdate
+# validate JWT still valid
+payload = auth.verify_token(session["token"])
+if not payload: raise PreventUpdate
+result = replay_engine.seek(selected_date)
+return build_all_outputs(result, session)
+except PreventUpdate:
+raise
+except Exception as e:
+# Return safe defaults — never crash the dashboard
+print(f"[ERROR] on_date_select: {e}")
+return build_error_outputs(str(e))
+def build_error_outputs(error_msg: str):
+"""Returns safe empty/default values for all outputs"""
+# Returns tuple matching the Output count of the calling callback
+# Each output gets a neutral/empty value, not None
+# The status bar output shows: f"Error: {error_msg}"
+8. app.py — Guard for Missing gnn_model.pt
+On first clone + before running main.py, gnn_model.pt does not exist. If app.py is started directly it will crash when
+GNNInferenceEngine tries to load a non-existent file. Add a startup guard that checks all required files before
+initializing any module:
+import sys, os
+REQUIRED_FILES = [
+"data/raw/banks_daily_data.csv",
+"data/raw/graph.pt",
+"data/raw/gnn_model.pt",
+"data/raw/node_mapping.csv",
+"data/raw/node_positions.json",
+"data/raw/sri_series.csv",
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 57
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+"data/raw/feature_names.txt",
+]
+missing = [f for f in REQUIRED_FILES if not os.path.exists(f)]
+if missing:
+print("\n[ERROR] Required files missing. Run python main.py first.")
+for f in missing:
+print(f" MISSING: {f}")
+sys.exit(1)
+NOTE: Also check that Ollama is reachable at startup and print a WARNING (not error) if not: "[WARNING] Ollama not
+running. LLM reports will use template fallback." The dashboard should still start — Ollama being down is non-fatal.
+9. Contradiction Panel — Date Fallback for 2025/2026
+In Live Mode, the contradiction panel tries to show the "historical benchmark" for today's date in the CSV. But the
+CSV only goes to 2024-12-31. If today is 2025 or 2026, there is no matching historical date. Handle this explicitly in
+the live update callback:
+def get_historical_benchmark(today_date: str, replay_engine) -> Optional[DayResult]:
+"""For contradiction panel: find best historical analog."""
+today = datetime.strptime(today_date, "%Y-%m-%d")
+max_hist = datetime(2024, 12, 31)
+if today <= max_hist:
+# Date is within range — use exact date
+return replay_engine.seek(today_date)
+else:
+# Date is beyond CSV range — use same month/day from 2024
+analog_date = today.replace(year=2024)
+analog_str = analog_date.strftime("%Y-%m-%d")
+result = replay_engine.seek(analog_str)
+result.date = f"{analog_str} (2024 analog)"
+return result
+The contradiction panel label for the right side changes to: "HISTORICAL ANALOG: {analog_date} (2024)" with a
+note: "Live data is beyond CSV range — showing same calendar period from 2024 as benchmark."
+10. README.md — Required Content
+The README must be complete enough that a new person can clone the repo and run the project without reading
+this PDF. It is also what the panel sees on GitHub.
+# Financial Contagion Monitor
+## 33 Real Indian Banks · GNN + Monte Carlo · AIP67 MSRIT
+## Quick Start
+```bash
+conda create -n contagion python=3.11.9 -y
+conda activate contagion
+pip install -r requirements.txt
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 58
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+# Install PyTorch (CPU):
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+python -c "import torch; print(torch.__version__)" # note this version
+pip install torch_geometric
+pip install torch_scatter torch_sparse \
+-f https://data.pyg.org/whl/torch-+cpu.html
+# Install Ollama (system app):
+# Windows: download from https://ollama.com/download
+# Linux: curl -fsSL https://ollama.com/install.sh | sh
+ollama pull llama3.2:3b # 8GB RAM | or: ollama pull mistral:7b (16GB RAM)
+# Place your CSV files:
+cp /path/to/data_part1_800k.csv data/raw/
+cp /path/to/data_part2_405k.csv data/raw/
+# Create .env (copy from .env.example and fill JWT_SECRET)
+cp .env.example .env
+# Run pipeline (one time):
+python main.py
+# Start dashboard:
+python dashboard/app.py
+# Open browser: http://localhost:8050
+# Multi-device demo: http://:8050
+```
+## Project Structure
+See MASTER_ARCHITECTURE_PLAN_v4.pdf for complete specification.
+## Default Login Credentials
+| Role | Username | Password |
+|------|----------|----------|
+| RBI SuperAdmin | rbi_superadmin | RBI@SuperAdmin#2026! |
+| SBI Admin | sbi_admin | SBI@Admin#FCM2026! |
+| Demo | demo_user | Demo@ReadOnly#2026! |
+## Running Tests
+```bash
+pytest tests/ -v --tb=short
+# Expected: 110 passed, 0 failed
+```
+## Team
+M.S. Ramaiah Institute of Technology | AIP67 | 2026
+11. PyG graph.pt — edge_attr Exact Specification
+The graph.pt PyG Data object needs edge_attr defined precisely. The GNN model.py does not use edge_attr in its
+forward() pass (standard GCNConv ignores it), but the ContagionSimulator and 3D visualization need edge
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 59
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+weights. Here is the exact Data object construction:
+from torch_geometric.data import Data
+graph = Data(
+x = x_tensor, # [33, 14] float32
+edge_index = edge_index_tensor, # [2, N_edges] long
+edge_attr = edge_attr_tensor, # [N_edges, 2] float32
+# edge_attr columns:
+# col 0: interbank_exposure_ratio of source bank (lending exposure)
+# col 1: interbank_borrowing_ratio of source bank (borrowing channel)
+num_nodes = 33
+)
+NOTE: GCNConv in model.py does not use edge_attr — that is correct. edge_attr is stored in graph.pt purely for the
+visualization and contagion modules to read edge weights without re-reading the CSV. If you want the GNN to use
+edge weights, switch to GATConv (Graph Attention) — but this is an optional upgrade, not required for AUC >= 0.80.
+12. CORS Configuration — How to Apply in Flask
+ALLOWED_ORIGINS is in .env but never shown applied. Add this to app.py after server = app.server:
+from flask import request as flask_request
+import os
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:8050").split(",")
+@server.after_request
+def apply_cors(response):
+origin = flask_request.headers.get("Origin", "")
+if any(origin.startswith(allowed.strip()) for allowed in ALLOWED_ORIGINS):
+response.headers["Access-Control-Allow-Origin"] = origin
+response.headers["Access-Control-Allow-Headers"] =
+"Content-Type, Authorization"
+response.headers["Access-Control-Allow-Methods"] =
+"GET, POST, OPTIONS"
+return response
+13. Bank Accent Colors — Complete Mapping
+The splash screen, header, and KPI card border use a bank-specific accent color stored in the users table. These
+colors are set when auth.initialize_all_users() runs. The accent_color column in users.db holds these hex values:
+Bank
+Accent Color
+Hex
+Rationale
+RBI
+Deep Blue
+#003366
+RBI official color
+SBI
+Navy Blue
+#22409A
+SBI brand color
+HDFC Bank
+Maroon Red
+#004C8F
+HDFC brand blue
+ICICI Bank
+Orange
+#F37021
+ICICI brand orange
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 60
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Bank
+Accent Color
+Hex
+Rationale
+Axis Bank
+Burgundy
+#97144D
+Axis brand burgundy
+Kotak Mahindra
+Red
+#EE3124
+Kotak brand red
+All Periphery Banks
+Teal
+#00838F
+Neutral teal for sub-admins
+Demo
+Grey
+#555555
+Neutral
+14. Shock Simulation Animation — Step-by-Step Mechanism
+The "Animate Steps" checkbox triggers step-by-step cascade animation. This requires a dedicated interval
+component and a step counter in dcc.Store:
+# In layout.py — add to interval components:
+dcc.Interval(id="sim-step-interval", interval=1200, disabled=True),
+dcc.Store(id="sim-state-store", data={"step": 0, "result": None}),
+# Callback flow:
+# 1. on_run_shock: runs full ContagionSimulator, stores CascadeResult
+# in sim-state-store, sets sim-step-interval.disabled=False
+# 2. on_sim_step (triggered by sim-step-interval):
+# reads current step from store, renders only steps 0..current_step
+# increments step counter, disables interval when step == max_steps
+# 3. Network shows T+0 banks first, T+1 banks appear on next tick, etc.
+NOTE: sim-step-interval uses interval=1200ms (1.2 seconds per step) for clear visual impact. If Animate Steps is
+unchecked, show all cascade steps immediately without the interval.
+15. build_all_outputs() — Helper Signature and Return Structure
+This helper is called by 6 callbacks. It must return a tuple matching the exact Output count of on_date_select and
+on_live_update. Define it in callbacks.py above all callbacks:
+def build_all_outputs(result: DayResult, session: dict, gnn_engine=None):
+"""
+Builds the full output tuple for on_date_select and on_live_update.
+Returns 10 values matching the Output list of those callbacks.
+"""
+# 1. 3D Network figure
+network_fig = build_full_network(result, pos_3d=NODE_POSITIONS)
+# 2. SRI Trend chart
+sri_fig = build_sri_chart(result.date, SRI_SERIES_DF)
+# 3. KPI: date string
+kpi_date = result.date
+# 4. KPI: SRI value (string formatted)
+kpi_sri = f"{result.sri:.3f}"
+# 5. KPI: collapse probability %
+kpi_collapse = f"{result.sri * 100:.1f}%"
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 61
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+# 6. KPI: stressed / distress count
+n_stressed = sum(1 for s in result.snapshots
+if s.vulnerability_label_injected > 0.5)
+kpi_stressed = f"{n_stressed}/33"
+# 7. Top risk table data
+top_risk_data = [
+{"bank": s.institution_id,
+"vulnerability": f"{s.vulnerability_label_injected:.3f}",
+"npl": f"{s.npl_ratio:.3f}",
+"cds": f"{s.cds_spread_bps:.0f}",
+"status": "DISTRESS" if s.distress_event_injected else "STRESSED"}
+for s in result.top_risks
+]
+# 8. All banks table data (33 rows)
+all_banks_data = [
+{"bank": s.institution_id, "type": s.bank_type,
+"vulnerability": f"{s.vulnerability_label_injected:.3f}",
+"tier1": f"{s.tier1_capital_ratio:.3f}",
+"npl": f"{s.npl_ratio:.3f}",
+"status": "DISTRESS" if s.distress_event_injected else
+"STRESSED" if s.vulnerability_label_injected > 0.5
+else "STABLE"}
+for s in result.snapshots
+]
+# 9. Crisis banner style
+crisis_style = {"display": "block"} if result.crisis_active
+else {"display": "none"}
+# 10. EWS banner text
+ews_text = f"EWS: {result.ews_level} — {result.crisis_name}"
+return (network_fig, sri_fig, kpi_date, kpi_sri, kpi_collapse,
+kpi_stressed, top_risk_data, all_banks_data,
+crisis_style, ews_text)
+def build_error_outputs(error_msg: str):
+"""Safe fallback when a callback throws — returns 10 neutral values"""
+empty_fig = go.Figure()
+empty_fig.update_layout(paper_bgcolor="#050508", plot_bgcolor="#050508")
+return (empty_fig, empty_fig, "ERROR", "0.000", "0.0%",
+"0/33", [], [], {"display":"none"}, f"ERROR: {error_msg}")
+NOTE: NODE_POSITIONS and SRI_SERIES_DF are module-level globals in callbacks.py, loaded once at import
+time: NODE_POSITIONS = json.load(open("data/raw/node_positions.json")) and SRI_SERIES_DF =
+pd.read_csv("data/raw/sri_series.csv"). This is the correct pattern — load once, reuse on every callback.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 62
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+16. AuthManager.initialize_all_users() — Full Implementation
+Called by main.py once to create all 35 user accounts with bcrypt-hashed passwords. If users.db already has all 35
+rows it skips silently — idempotent and safe to re-run.
+USERS_CONFIG = [
+# (username, password, bank_name, bank_short, role, accent_color)
+("rbi_superadmin", "RBI@SuperAdmin#2026!", "Reserve Bank of India",
+"RBI", "SUPERADMIN", "#003366"),
+("sbi_admin", "SBI@Admin#FCM2026!", "State Bank of India (SBI)",
+"SBI", "ADMIN", "#22409A"),
+("hdfc_admin", "HDFC@Admin#FCM2026!", "HDFC Bank",
+"HDFC", "ADMIN", "#004C8F"),
+("icici_admin", "ICICI@Admin#FCM2026!", "ICICI Bank",
+"ICICI", "ADMIN", "#F37021"),
+("axis_admin", "Axis@Admin#FCM2026!", "Axis Bank",
+"Axis", "ADMIN", "#97144D"),
+("kotak_admin", "Kotak@Admin#FCM2026!", "Kotak Mahindra Bank",
+"Kotak", "ADMIN", "#EE3124"),
+# --- 28 periphery banks (SUBADMIN role, teal accent) ---
+("ausfb_user","AUSFB@Sub#FCM2026!","AU Small Finance Bank","AU SFB","SUBADMIN","#00838F"),
+("bandhan_user","Bandhan@Sub#FCM2026!","Bandhan Bank","Bandhan","SUBADMIN","#00838F"),
+("bob_user","BoB@Sub#FCM2026!","Bank of Baroda","BoB","SUBADMIN","#00838F"),
+("boi_user","BoI@Sub#FCM2026!","Bank of India","BoI","SUBADMIN","#00838F"),
+("bom_user","BoM@Sub#FCM2026!","Bank of Maharashtra","BoM","SUBADMIN","#00838F"),
+("canara_user","Canara@Sub#FCM2026!","Canara Bank","Canara","SUBADMIN","#00838F"),
+("central_user","Central@Sub#FCM2026!","Central Bank of
+India","Central","SUBADMIN","#00838F"),
+("cub_user","CUB@Sub#FCM2026!","City Union Bank","CUB","SUBADMIN","#00838F"),
+("csb_user","CSB@Sub#FCM2026!","CSB Bank","CSB","SUBADMIN","#00838F"),
+("equitas_user","Equitas@Sub#FCM2026!","Equitas Small Finance
+Bank","Equitas","SUBADMIN","#00838F"),
+("federal_user","Federal@Sub#FCM2026!","Federal Bank","Federal","SUBADMIN","#00838F"),
+("idbi_user","IDBI@Sub#FCM2026!","IDBI Bank","IDBI","SUBADMIN","#00838F"),
+("idfc_user","IDFC@Sub#FCM2026!","IDFC FIRST Bank","IDFC","SUBADMIN","#00838F"),
+("indian_user","Indian@Sub#FCM2026!","Indian Bank","Indian","SUBADMIN","#00838F"),
+("iob_user","IOB@Sub#FCM2026!","Indian Overseas Bank (IOB)","IOB","SUBADMIN","#00838F"),
+("indusind_user","IndusInd@Sub#FCM2026!","IndusInd Bank","IndusInd","SUBADMIN","#00838F"),
+("jk_user","JK@Sub#FCM2026!","J&K; Bank","J&K;","SUBADMIN","#00838F"),
+("karbank_user","KarBank@Sub#FCM2026!","Karnataka Bank","KarBank","SUBADMIN","#00838F"),
+("kvb_user","KVB@Sub#FCM2026!","Karur Vysya Bank","KVB","SUBADMIN","#00838F"),
+("ps_user","PS@Sub#FCM2026!","Punjab & Sind Bank","P&S;","SUBADMIN","#00838F"),
+("pnb_user","PNB@Sub#FCM2026!","Punjab National Bank (PNB)","PNB","SUBADMIN","#00838F"),
+("rbl_user","RBL@Sub#FCM2026!","RBL Bank","RBL","SUBADMIN","#00838F"),
+("sib_user","SIB@Sub#FCM2026!","South Indian Bank","SIB","SUBADMIN","#00838F"),
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 63
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+("tmb_user","TMB@Sub#FCM2026!","Tamilnad Mercantile Bank","TMB","SUBADMIN","#00838F"),
+("uco_user","UCO@Sub#FCM2026!","UCO Bank","UCO","SUBADMIN","#00838F"),
+("ujjivan_user","Ujjivan@Sub#FCM2026!","Ujjivan Small Finance
+Bank","Ujjivan","SUBADMIN","#00838F"),
+("union_user","Union@Sub#FCM2026!","Union Bank of India","Union","SUBADMIN","#00838F"),
+("yes_user","Yes@Sub#FCM2026!","Yes Bank","Yes","SUBADMIN","#00838F"),
+("demo_user","Demo@ReadOnly#2026!","DEMO Account","DEMO","DEMO","#555555"),
+]
+def initialize_all_users(self):
+conn = sqlite3.connect(self.db_path)
+conn.execute("PRAGMA journal_mode=WAL")
+existing = conn.execute(
+"SELECT COUNT(*) FROM users").fetchone()[0]
+if existing >= 35:
+print("[OK] users.db already initialized — skipping")
+conn.close(); return
+for (username, password, bank_name, bank_short,
+role, accent_color) in USERS_CONFIG:
+pw_hash = bcrypt.hashpw(password.encode(),
+bcrypt.gensalt(rounds=12)).decode()
+conn.execute("""
+INSERT OR IGNORE INTO users
+(username,password_hash,bank_name,bank_short,role,accent_color)
+VALUES (?,?,?,?,?,?)""",
+(username,pw_hash,bank_name,bank_short,role,accent_color))
+conn.commit()
+conn.close()
+print(f"[OK] users.db: {len(USERS_CONFIG)} users created")
+17. gnn_labels.csv — Clarification of Purpose vs GNN Training Labels
+There are TWO separate labelling systems in this project that serve different purposes. Claude Code must NOT
+confuse them:
+• _create_labels() in trainer.py — TRAINING LABELS
+I Source: vulnerability_label_injected column in banks_daily_data.csv
+I Used by: GNNTrainer to supervise model training
+I Format: torch.Tensor shape [33] with values {0, 1}
+I Never saved to disk — computed in memory during training
+• gnn_labels.csv — SIMULATION VALIDATION ARTIFACT (Person 2 output)
+I Source: ContagionSimulator — 30+ scenarios, majority vote per bank
+I Used by: submission checklist validation, P4 for cross-checking GNN predictions
+I Format: CSV file with bank_name, vulnerability (0/1), distress_probability
+I Saved to: data/raw/gnn_labels.csv by Person 2
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 64
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+The expected relationship: GNN predictions from GNNInferenceEngine.predict() should AGREE with
+gnn_labels.csv in 80%+ of cases. If they disagree significantly, it means either the GNN training or the simulation
+scenarios have an error. This cross-check is the purpose of item 13 in the submission checklist.
+18. SRI — KPI Card vs Chart — Two Different Sources
+The SRI appears in two places on the dashboard and uses two different data sources. This must be clearly
+understood or Claude Code will implement one and break the other:
+• SRI KPI Card (current day single value)
+I Source: computed in real-time by ReplayEngine._compute_sri(snapshots)
+I Formula: weighted_average(vulnerability_label_injected, weights=total_assets_usd_bn) over 33 banks
+I Cost: O(33) — instant, no performance concern
+I Used in: DayResult.sri field, KPI card, report generator
+• SRI Trend Chart (full time series 2015-2024)
+I Source: reads data/raw/sri_series.csv — pre-computed by main.py
+I Cost: O(1) file read — loads 3,653 rows once at startup into SRI_SERIES_DF
+I Used in: build_sri_chart() which slices SRI_SERIES_DF to the visible range
+I In Live Mode: SRI_SERIES_DF unchanged, live SRI values appended to a rolling 30-day in-memory list
+# ReplayEngine._compute_sri — the real-time single-value formula:
+def _compute_sri(self, snapshots: List[BankSnapshot]) -> float:
+total_assets = sum(s.total_assets_usd_bn for s in snapshots)
+if total_assets == 0: return 0.0
+weighted_sum = sum(
+s.vulnerability_label_injected * s.total_assets_usd_bn
+for s in snapshots
+)
+return round(weighted_sum / total_assets, 6)
+19. main.py — CSV Existence Check Before Loading
+main.py must check that both CSV files exist before attempting to load them. Without this, pandas throws a cryptic
+FileNotFoundError that confuses new team members. Add this as the SECOND block in main.py, right after
+os.makedirs:
+CSV_FILES = [
+"data/raw/data_part1_800k.csv",
+"data/raw/data_part2_405k.csv",
+]
+missing_csv = [f for f in CSV_FILES if not os.path.exists(f)]
+if missing_csv:
+print("\n[ERROR] CSV source files missing:")
+for f in missing_csv:
+print(f" MISSING: {f}")
+print("\nPlace both CSV files in data/raw/ and re-run main.py")
+sys.exit(1)
+print("[OK] Both CSV source files found")
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 65
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 66
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART VI — SECURITY ARCHITECTURE
+Section 45 — Complete Password Manifest
+The following are the credentials for all 35 user accounts. These are to be stored in bcrypt-hashed form in
+users.db. The plaintext passwords below are for demo reference only — store this table securely and do not
+commit credentials.txt to GitHub. The AuthManager.initialize_all_users() method creates all accounts from a
+hardcoded config dictionary in auth.py at first run.
+#
+Username
+Password
+Role
+Bank
+0
+rbi_superadmin
+RBI@SuperAdmin#2026!
+SUPERADMIN
+Reserve Bank of India
+1
+sbi_admin
+SBI@Admin#FCM2026!
+ADMIN
+State Bank of India (SBI)
+2
+hdfc_admin
+HDFC@Admin#FCM2026!
+ADMIN
+HDFC Bank
+3
+icici_admin
+ICICI@Admin#FCM2026!
+ADMIN
+ICICI Bank
+4
+axis_admin
+Axis@Admin#FCM2026!
+ADMIN
+Axis Bank
+5
+kotak_admin
+Kotak@Admin#FCM2026!
+ADMIN
+Kotak Mahindra Bank
+6
+ausfb_user
+AUSFB@Sub#FCM2026!
+SUBADMIN
+AU Small Finance Bank
+7
+bandhan_user
+Bandhan@Sub#FCM2026!
+SUBADMIN
+Bandhan Bank
+8
+bob_user
+BoB@Sub#FCM2026!
+SUBADMIN
+Bank of Baroda
+9
+boi_user
+BoI@Sub#FCM2026!
+SUBADMIN
+Bank of India
+10
+bom_user
+BoM@Sub#FCM2026!
+SUBADMIN
+Bank of Maharashtra
+11
+canara_user
+Canara@Sub#FCM2026!
+SUBADMIN
+Canara Bank
+12
+central_user
+Central@Sub#FCM2026!
+SUBADMIN
+Central Bank of India
+13
+cub_user
+CUB@Sub#FCM2026!
+SUBADMIN
+City Union Bank
+14
+csb_user
+CSB@Sub#FCM2026!
+SUBADMIN
+CSB Bank
+15
+equitas_user
+Equitas@Sub#FCM2026!
+SUBADMIN
+Equitas Small Finance Bank
+16
+federal_user
+Federal@Sub#FCM2026!
+SUBADMIN
+Federal Bank
+17
+idbi_user
+IDBI@Sub#FCM2026!
+SUBADMIN
+IDBI Bank
+18
+idfc_user
+IDFC@Sub#FCM2026!
+SUBADMIN
+IDFC FIRST Bank
+19
+indian_user
+Indian@Sub#FCM2026!
+SUBADMIN
+Indian Bank
+20
+iob_user
+IOB@Sub#FCM2026!
+SUBADMIN
+Indian Overseas Bank (IOB)
+21
+indusind_user
+IndusInd@Sub#FCM2026!
+SUBADMIN
+IndusInd Bank
+22
+jk_user
+JK@Sub#FCM2026!
+SUBADMIN
+J&K; Bank
+23
+karbank_user
+KarBank@Sub#FCM2026!
+SUBADMIN
+Karnataka Bank
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 67
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+#
+Username
+Password
+Role
+Bank
+24
+kvb_user
+KVB@Sub#FCM2026!
+SUBADMIN
+Karur Vysya Bank
+25
+ps_user
+PS@Sub#FCM2026!
+SUBADMIN
+Punjab & Sind Bank
+26
+pnb_user
+PNB@Sub#FCM2026!
+SUBADMIN
+Punjab National Bank (PNB)
+27
+rbl_user
+RBL@Sub#FCM2026!
+SUBADMIN
+RBL Bank
+28
+sib_user
+SIB@Sub#FCM2026!
+SUBADMIN
+South Indian Bank
+29
+tmb_user
+TMB@Sub#FCM2026!
+SUBADMIN
+Tamilnad Mercantile Bank
+30
+uco_user
+UCO@Sub#FCM2026!
+SUBADMIN
+UCO Bank
+31
+ujjivan_user
+Ujjivan@Sub#FCM2026!
+SUBADMIN
+Ujjivan Small Finance Bank
+32
+union_user
+Union@Sub#FCM2026!
+SUBADMIN
+Union Bank of India
+33
+yes_user
+Yes@Sub#FCM2026!
+SUBADMIN
+Yes Bank
+34
+demo_user
+Demo@ReadOnly#2026!
+DEMO
+DEMO Account
+WARNING: DO NOT COMMIT credentials.txt OR users.db TO GITHUB. Add both to .gitignore immediately. The
+passwords above are for demo purposes. Change RBI SUPERADMIN password before any external
+demonstration.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 68
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART VII — INSTALLATION & ENVIRONMENT
+SETUP
+Section 50 — Prerequisites & System Requirements
+Requirement
+Minimum
+Recommended
+Notes
+Operating System
+Windows 10 / Ubuntu
+20.04
+Windows 11 / Ubuntu
+22.04
+macOS also works
+RAM
+8 GB
+16 GB
+8GB: use llama3.2:3b | 16GB: use mistral:7b
+Disk Space
+5 GB free
+10 GB free
+CSV ~750MB + Ollama model ~2-4GB + data
+Python
+3.11.9
+3.11.9
+MUST be 3.11.x — Anaconda recommended
+Anaconda
+Any recent version
+Anaconda 2024.x
+For conda environment management
+Git
+2.x
+Latest
+For GitHub repo management
+Ollama
+Latest
+Latest
+SYSTEM INSTALL — not pip. ollama.com
+Internet
+Required for setup
+Required for live mode
+yfinance needs internet for Live Mode
+Network (demo)
+—
+WiFi/LAN for
+multi-screen
+3 laptops on same network for alert demo
+Section 51 — Step-by-Step Installation Guide
+Step 1: Clone Repository
+git clone https://github.com//financial-contagion-monitor.git
+cd financial-contagion-monitor
+Step 2: Create Conda Environment
+conda create -n contagion python=3.11.9 -y
+conda activate contagion
+Step 3: Install Python Dependencies
+pip install -r requirements.txt
+Step 4: Install PyTorch with correct backend
+# CPU only (most laptops):
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+# Then PyTorch Geometric:
+pip install torch_geometric
+# Get your torch version first:
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 69
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+python -c "import torch; print(torch.__version__)"
+# Then install scatter/sparse matching that version e.g. for torch 2.1.0:
+pip install torch_scatter torch_sparse -f https://data.pyg.org/whl/torch-2.1.0+cpu.html
+# IMPORTANT: Replace 2.1.0 with your actual torch version in the URL above
+Step 5: Place CSV Files
+# Copy your two CSV files to:
+data/raw/data_part1_800k.csv
+data/raw/data_part2_405k.csv
+Step 6: Create .env File
+# Create .env in project root:
+JWT_SECRET=your-super-secret-key-minimum-32-characters
+ALLOWED_ORIGINS=http://localhost:8050,http://192.168.1.*:8050
+DATA_MODE=historical
+OLLAMA_MODEL=llama3.2:3b
+OLLAMA_BASE_URL=http://localhost:11434
+Step 7: Run main.py (One Time Only)
+python main.py
+# Expected output:
+# [OK] Runtime directories verified
+# [OK] banks_daily_data.csv: 1205490 rows
+# [OK] COVID spike validated: 0.920
+# [OK] graph.pt: 33 nodes, ~74 edges
+# [OK] GNN trained: AUC = 0.8XXX
+# [OK] sri_series.csv: 3653 rows
+# [OK] COVID peak SRI: 0.9200
+# [OK] users.db initialized: 35 users
+# [OK] cache.db initialized
+# [READY] Run: python dashboard/app.py
+Step 8: Start Dashboard
+python dashboard/app.py
+# Dashboard available at: http://localhost:8050
+# Other devices on LAN: http://:8050
+Section 52 — Ollama Installation & Model Pull
+Ollama is a system-level application — not a Python package. It must be installed manually before the first run.
+This is a one-time setup step.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 70
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Windows Installation
+# 1. Go to https://ollama.com/download
+# 2. Download OllamaSetup.exe
+# 3. Run installer — Ollama runs as a background service automatically
+# 4. Verify installation:
+ollama --version
+# 5. Pull the model (one time, requires internet, ~2GB download):
+ollama pull llama3.2:3b # if 8GB RAM
+ollama pull mistral:7b # if 16GB RAM (use instead of above)
+# 6. Test the model:
+ollama run llama3.2:3b "Summarize the 2020 COVID banking crisis in India"
+# Should produce a coherent paragraph
+Linux/Ubuntu Installation
+curl -fsSL https://ollama.com/install.sh | sh
+ollama pull llama3.2:3b
+# Ollama runs as systemd service automatically
+NOTE: Ollama must be running in the background when the dashboard is used. On Windows, it starts automatically on
+boot after installation. On Linux, it runs as a systemd service. Verify it is running: curl http://localhost:11434/api/tags —
+should return a JSON response.
+Section 53 — .env Template
+# .env — Financial Contagion Monitor
+# DO NOT COMMIT THIS FILE TO GITHUB
+# Security
+JWT_SECRET=REPLACE_WITH_RANDOM_64_CHAR_STRING
+JWT_EXPIRY_HOURS=12
+MAX_LOGIN_ATTEMPTS=5
+LOCKOUT_MINUTES=15
+# CORS
+ALLOWED_ORIGINS=http://localhost:8050,http://127.0.0.1:8050
+# Add LAN IPs for multi-device demo:
+# ALLOWED_ORIGINS=http://localhost:8050,http://192.168.1.100:8050,http://192.168.1.101:8050
+# Data
+DATA_DIR=data/raw/
+CACHE_DB=data/cache.db
+SECURITY_DB=data/security/users.db
+# Ollama
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2:3b
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 71
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+OLLAMA_MAX_TOKENS=600
+OLLAMA_TEMPERATURE=0.3
+# Dashboard
+DASH_PORT=8050
+DASH_HOST=0.0.0.0
+DEBUG=False
+# Live Data
+YFINANCE_POLL_INTERVAL=300
+YFINANCE_STALE_THRESHOLD=86400
+ALERT_POLL_INTERVAL=3
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 72
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART VIII — TESTING STRATEGY
+Section 55 — Test Coverage Overview
+Test File
+Module
+Tests
+Key Validations
+test_loader.py
+RealDataLoader
+20
+Row count=1205490, COVID SRI>0.85, all 33 banks present,
+date range correct, all 35 columns exist
+test_graph.py
+GraphBuilder
+20
+Node count=33, feature shape=[33,14], core-core edges=10, all
+bank names in node_mapping
+test_simulation.py
+ContagionSimulator
+10
+Yes Bank shock cascades to RBL+IndusInd, D-SIB flag triggers
+correctly, estimated injection > 0
+test_montecarlo.py
+MonteCarloStressTest
+er
+10
+1000 runs complete, SRI CI valid, COVID period SRI peak
+highest, recovery_rate > 0
+test_gnn.py
+FinancialGCN +
+GNNTrainer
+10
+Model output shape=[33,2], AUC>=0.80, Yes Bank
+prediction=CRITICAL, explainer top feature=NPL
+test_replay.py
+ReplayEngine
+10
+Seek 2020-03-15 SRI>0.85, step forward/backward correct,
+weekend snap works, all 3653 days accessible
+test_security.py
+AuthManager
+10
+Login success/fail, lockout after 5 fails, JWT decode correct, role
+enforcement, audit log created
+test_alerts.py
+AlertManager
+10
+Alert created when threshold crossed, routing to correct bank,
+RBI sees all, ack works
+test_live_loader.py
+LiveDataLoader
+10
+Mock yfinance returns BankSnapshot, feature mapping correct,
+stale detection works, cache hit/miss
+Section 56 — Critical Test Cases
+Non-Negotiable Tests — Must Pass Before Demo
+• test_loader.py::test_row_count — assert len(df) == 1205490
+• test_loader.py::test_covid_spike — assert df[date==2020-03-15][vuln].mean() > 0.85
+• test_loader.py::test_all_banks_present — assert len(df.institution_id.unique()) == 33
+• test_graph.py::test_node_count — assert graph.x.shape[0] == 33
+• test_graph.py::test_feature_dim — assert graph.x.shape[1] == 14
+• test_gnn.py::test_auc_target — assert auc >= 0.80
+• test_gnn.py::test_yes_bank_critical — assert explain_bank("Yes Bank").risk_level == "CRITICAL"
+• test_replay.py::test_covid_sri — result = seek("2020-03-15"); assert result.sri > 0.85
+• test_security.py::test_lockout — 5 failed logins should lock account
+• test_alerts.py::test_routing — alert for "Yes Bank" only delivered to yes_user JWT, not hdfc_user
+Section 57 — Integration Test Scenarios
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 73
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Integration Scenario 1: Full Pipeline
+# Run from project root:
+python main.py && pytest tests/ -v --tb=short
+# Expected: 110 passed, 0 failed
+Integration Scenario 2: COVID Crisis Demo
+• Start dashboard: python dashboard/app.py
+• Login as rbi_superadmin
+• Select date 2020-03-15 in calendar picker
+• Verify: SRI KPI shows > 0.85
+• Verify: COVID-19 PANDEMIC crisis banner is red and visible
+• Verify: Yes Bank node is purple in 3D network
+• Click Yes Bank node — verify chain highlights to RBL and IndusInd
+• Click Generate Report — verify report contains "COVID" and lists Yes Bank
+• Click Export PDF — verify PDF downloads with correct filename
+Integration Scenario 3: Multi-Screen Alert Demo
+• Laptop 1: login as yes_user (Yes Bank)
+• Laptop 2: login as sbi_admin (SBI)
+• Laptop 3: login as rbi_superadmin (RBI)
+• On any laptop: switch to Live Market Mode
+• On Laptop 3 (RBI): click Force Alert — select Yes Bank — CRITICAL severity
+• Verify: Laptop 1 (Yes Bank) screen goes red within 3 seconds
+• Verify: Laptop 2 (SBI) screen does NOT go red (alert was for Yes Bank only)
+• Verify: Laptop 3 (RBI) shows alert in priority queue
+• On Laptop 1: click Acknowledge — verify red clears
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 74
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART IX — DEMO SCRIPT & PANEL
+PREPARATION
+Section 57b — P2 & P3 Output File Formats
+These files are deliverables from Person 2 and Person 3 respectively. They are referenced in the submission
+checklist but their exact formats were never specified. Claude Code building Person 2 and Person 3 modules must
+produce files in exactly these formats.
+gnn_labels.csv — Person 2 Deliverable
+33 rows, one per bank. Generated by ContagionSimulator after running all scenarios.
+bank_name,bank_short,vulnerability,distress_probability,primary_shock_channel
+State Bank of India (SBI),SBI,0,0.12,liquidity
+HDFC Bank,HDFC,0,0.09,capital
+Yes Bank,Yes,1,0.94,npl_spike
+RBL Bank,RBL,1,0.71,interbank_borrowing
+... (one row per bank)
+NOTE: vulnerability column: 1 if bank appeared as vulnerable in majority of 30+ scenarios. Yes Bank MUST be 1. All 5
+D-SIBs should be 0 except during COVID scenarios.
+mc_results.csv — Person 3 Deliverable
+One row per Monte Carlo run. 1000 rows minimum.
+run_id,shock_node,magnitude,sri_result,dsib_affected,recovery_days,seed
+1,Yes Bank,0.85,0.743,True,47,1001
+2,Yes Bank,0.71,0.681,False,39,1002
+3,IDFC FIRST Bank,0.60,0.412,False,28,1003
+... (1000+ rows)
+systemic_risk_metrics.json — Person 3 Deliverable
+{
+"SRI_CI": "0.681 - 0.743 (95% CI)",
+"SRI_mean": 0.712,
+"SRI_ci_low": 0.681,
+"SRI_ci_high": 0.743,
+"worst_case_sri": 0.891,
+"recovery_rate_days_mean": 43.2,
+"p_dsib_affected": 0.34,
+"total_runs": 1000,
+"generated_at": "2026-05-01T14:32:00"
+}
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 75
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Section 58 — Pre-Demo Setup Checklist
+T-24 Hours
+• python main.py — verify all 6 [OK] lines appear
+• pytest tests/ -v — verify 110 passed
+• Start dashboard, login as all 3 roles, verify each sees correct view
+• Test multi-screen alert: trigger force_alert from RBI, verify Yes Bank screen goes red
+• Test LLM report: generate report, verify 350+ word output with 6 sections
+• Test PDF export: verify PDF downloads and looks professional
+• Charge all 3 demo laptops to 100%
+• Find server laptop IP address for LAN connection:
+I Windows: open Command Prompt → type ipconfig → look for "IPv4 Address" under WiFi adapter
+I Linux/Mac: open Terminal → type hostname -I → first IP is your LAN address
+I Example: 192.168.1.105 → other laptops connect to http://192.168.1.105:8050
+I Add this IP to ALLOWED_ORIGINS in .env before starting dashboard
+• Note server laptop IP address for LAN connection
+T-1 Hour
+• conda activate contagion on all laptops
+• Verify Ollama is running: curl http://localhost:11434/api/tags
+• Connect all 3 laptops to same WiFi network
+• On server laptop: python dashboard/app.py
+• On other laptops: open browser to http://:8050
+• Pre-login all 3 laptops: Yes Bank, SBI, RBI
+• Set dashboard to Historical Mode, date 2020-03-14 (day BEFORE COVID peak)
+Section 59 — Complete 15-Minute Demo Narrative
+Phase 1 — Introduction (2 minutes)
+Begin with the login screen. Have the panel see three different logins simultaneously. "We have built a shared
+financial intelligence platform where every Indian bank has its own login, its own view, and its own alert channel.
+The RBI has superadmin access to the entire network. Let me show you all three perspectives simultaneously."
+Phase 2 — 3D Network & Historical Context (3 minutes)
+On the RBI screen. Navigate to 2020-03-14. "This is March 14th, 2020 — the day before COVID hit Indian banking.
+The network looks moderately stressed — SRI is 0.45, which our Early Warning System has already flagged as
+ELEVATED." Now jump to 2020-03-15. The COVID-19 crisis banner fires. SRI jumps to 0.92. "One day later. This
+is what 92% systemic risk looks like. Every node in the network has turned red or purple. The COVID-19 spike is
+unmistakable." Click the Yes Bank node. "Yes Bank had been stressed since 2019. When COVID hit, it was
+already vulnerable. Our system correctly identifies it as the highest-risk node in the network. Clicking it shows
+exactly which banks it would drag down with it."
+Phase 3 — Shock Simulation (2 minutes)
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 76
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+"Let me simulate what happens if Yes Bank collapses with 85% shock magnitude, Liquidity Crisis type." Run
+simulation. Walk through cascade table step by step. "Step 1: Yes Bank. Step 2: RBL Bank and IndusInd Bank —
+they borrowed from Yes Bank. "Notice the RBI Intervention Required flag fires — this cascade has reached
+systemically important territory. Our model estimates Rs 12,000 Cr of emergency liquidity injection."
+Phase 4 — LLM Report (2 minutes)
+"Our system does not just show numbers. It explains what happened and what to do about it." Click Generate
+Report on the RBI screen. Wait for Ollama to generate. "This report was generated by a local LLM running on this
+machine — no cloud API, no data leaving the system. Every number in this report came from our actual computed
+outputs — the LLM just provides the analytical prose." Read the RBI Action Required section aloud. Click Export
+PDF. Hand printed copy to panel.
+Phase 5 — Live Market Mode (2 minutes)
+"Everything we just showed you was historical data. Now watch this." Toggle to Live Market Mode on the RBI
+screen. "The dashboard is now pulling real stock prices for all 33 banks from the NSE, right now, in real time. The
+market status badge shows current market hours. The 3D network nodes update their colors based on real market
+signals. The bottom panel compares our live assessment to the historical benchmark for the same date — this is
+how we validate that our model generalizes to real market conditions."
+Phase 6 — Multi-Screen Alert Demo (3 minutes)
+This is the most dramatic sequence. Have panel watch all 3 screens simultaneously. "We will now show you what
+happens when the RBI detects a bank at risk." On RBI screen: Force Alert → Yes Bank → CRITICAL → Send.
+"Watch the Yes Bank screen." Yes Bank screen goes red. Flash animation for 10 seconds. Alert popup shows in
+the center. "The Yes Bank manager sees this warning immediately. The RBI screen shows the alert in its priority
+queue. The SBI screen — because this alert was specifically for Yes Bank — does NOT react. This is role-based
+alert routing. Each bank only sees its own alerts." Acknowledge on the Yes Bank screen. Red clears. "This
+multi-screen real-time alert infrastructure is what makes this system deployable. Not just an analysis tool — an
+operational risk monitoring platform."
+Phase 7 — Crisis Comparison Mode (1 minute)
+"One more feature — crisis comparison mode. Let me compare the network state on March 14th versus March
+15th 2020 side by side." Activate compare mode, set dates. Side-by-side panels appear. "Notice the delta
+indicators — SRI increased by 0.47 in a single day. This is the kind of overnight shift that our Early Warning
+System was designed to catch."
+Section 61 — Panel Q&A; Preparation
+Likely Question
+Answer
+Why is this data synthetic?
+The 28 financial metrics we model — capital ratios, NPA, interbank exposure — are
+confidential and not publicly released by Indian banks. We calibrated our synthetic data
+to match RBI published aggregates and academic literature on Indian banking metrics.
+The model architecture and methodology are identical to what would run on real data —
+we validated this by integrating real NSE stock feeds in our Live Mode.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 77
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Likely Question
+Answer
+How do we know the GNN actually
+works?
+Three validations: (1) AUC >= 0.80 on held-out 20% of data. (2) The model correctly
+identifies Yes Bank as CRITICAL and NPL ratio as the top feature — matching the
+actual 2020 moratorium reason. (3) All 9 historical crises produce SRI spikes in the
+correct date ranges. In Live Mode, the model is additionally updated by real stock
+market signals.
+What is the SRI formula?
+SRI is a weighted average of individual bank vulnerability scores, where weights are
+proportional to total_assets_usd_bn. Larger banks affect SRI more — reflecting their
+systemic importance. The 95% CI comes from 1000 Monte Carlo simulations with
+randomized parameter variations.
+Why not use real RBI data?
+RBI publishes aggregate sector-level data, not bank-specific time series at the
+granularity we need (daily interbank exposure ratios, daily CDS spreads). The nearest
+real-time signal is stock prices, which is exactly what our Live Mode uses to update the
+model in real time.
+Could this scale to all Indian banks?
+Yes. Adding a bank requires: (1) adding its ticker to TICKER_MAP, (2) adding it to the
+graph with appropriate edges, (3) creating a user account. The architecture scales to
+100+ banks without structural changes. The GNN would need retraining with the larger
+node set.
+Is the multi-screen demo using real
+network?
+Yes — three laptops on the same WiFi network all connected to the Dash server
+running on one of the laptops. The alert system uses SQLite and polling — no
+WebSocket server required. This is deployable as-is on any office LAN.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 78
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+PART X — APPENDICES
+Appendix A — All 33 NSE Tickers — Verified
+Bank Name
+NSE Ticker
+BSE Code
+Notes
+State Bank of India
+SBIN.NS
+500112
+Most liquid Indian bank stock
+HDFC Bank
+HDFCBANK.NS
+500180
+Post HDFC merger — largest private
+bank
+ICICI Bank
+ICICIBANK.NS
+532174
+Reliable data
+Axis Bank
+AXISBANK.NS
+532215
+Reliable data
+Kotak Mahindra Bank
+KOTAKBANK.NS
+500247
+Reliable data
+AU Small Finance Bank
+AUBANK.NS
+540611
+Reliable data
+Bandhan Bank
+BANDHANBNK.NS
+541153
+Reliable data
+Bank of Baroda
+BANKBARODA.NS
+532134
+Post Vijaya+Dena merger
+Bank of India
+BANKINDIA.NS
+532149
+Reliable data
+Bank of Maharashtra
+MAHABANK.NS
+532525
+Moderate liquidity
+Canara Bank
+CANBK.NS
+532483
+Post Syndicate merger
+Central Bank of India
+CENTRALBK.NS
+532885
+Moderate liquidity
+City Union Bank
+CUB.NS
+532210
+South India — moderate
+CSB Bank
+CSBBANK.NS
+542867
+Formerly Catholic Syrian Bank
+Equitas Small Finance Bank
+EQUITASBNK.NS
+543243
+SFB — moderate data
+Federal Bank
+FEDERALBNK.NS
+500469
+Kerala — reliable data
+IDBI Bank
+IDBI.NS
+500116
+LIC-majority owned
+IDFC FIRST Bank
+IDFCFIRSTB.NS
+539437
+Infrastructure finance converted
+Indian Bank
+INDIANB.NS
+532814
+Post Allahabad Bank merger
+Indian Overseas Bank
+IOB.NS
+532388
+PSU — moderate liquidity
+IndusInd Bank
+INDUSINDBK.NS
+532187
+Vehicle finance heavy
+J&K; Bank
+J-KBANK.NS
+532209
+Try JKBANK.NS if J-KBANK fails
+Karnataka Bank
+KTKBANK.NS
+532652
+South India — moderate
+Karur Vysya Bank
+KARURVYSYA.NS
+590003
+Trade finance focus
+Punjab & Sind Bank
+PSB.NS
+533295
+Small PSU — lower liquidity
+Punjab National Bank
+PNB.NS
+532461
+Post merger — large PSU
+RBL Bank
+RBLBANK.NS
+540065
+Credit card focus
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 79
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Bank Name
+NSE Ticker
+BSE Code
+Notes
+South Indian Bank
+SOUTHBANK.NS
+532218
+Kerala — moderate liquidity
+Tamilnad Mercantile Bank
+TMB.NS
+543596
+STALE-RISK — verify before demo
+UCO Bank
+UCOBANK.NS
+532505
+Bengal PSU — reliable enough
+Ujjivan Small Finance Bank
+UJJIVANSFB.NS
+542904
+MFI converted — moderate
+Union Bank of India
+UNIONBANK.NS
+532477
+Post Andhra+Corp merger
+Yes Bank
+YESBANK.NS
+532648
+Moratorium 2020 — volatile data
+Appendix B — requirements.txt
+# Financial Contagion Monitor — requirements.txt
+# Install: pip install -r requirements.txt
+# PyTorch must be installed separately (see Section 51)
+# Core data
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.11.0
+# Live market data
+yfinance>=0.2.36
+pytz>=2023.3
+# Dashboard
+dash>=2.14.0
+plotly>=5.17.0
+dash-bootstrap-components>=1.5.0
+# Machine learning
+scikit-learn>=1.3.0
+# torch and torch-geometric installed separately
+# Security
+bcrypt>=4.0.0
+PyJWT>=2.8.0
+python-dotenv>=1.0.0
+# LLM client
+ollama>=0.1.7
+requests>=2.31.0
+# Reporting
+reportlab>=4.0.0
+# Network graph
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 80
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+networkx>=3.1
+# Dev/test
+pytest>=7.4.0
+pytest-cov>=4.1.0
+Appendix C — Full .gitignore
+The following .gitignore must be committed at project root before the first push. Missing entries here are a security
+failure — .env or users.db in GitHub exposes JWT secrets and passwords.
+# .gitignore — Financial Contagion Monitor
+# SECURITY — NEVER COMMIT THESE
+.env
+credentials.txt
+data/security/users.db
+data/security/audit.log
+# Generated data files — too large for GitHub
+data/raw/banks_daily_data.csv
+data/raw/sri_series.csv
+data/raw/gnn_model.pt
+data/cache.db
+# Source CSV files — you provide these separately
+data/raw/data_part1_800k.csv
+data/raw/data_part2_405k.csv
+# Exported reports
+reports/exports/
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+# Conda/venv
+.conda/
+venv/
+env/
+# IDE
+.vscode/
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 81
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+.idea/
+*.swp
+Appendix E — File Format Specifications
+node_mapping.csv — Exact Format
+33 rows, 2 columns. Generated by GraphBuilder.save_node_mapping(). Used by GNNBankExplainer to convert
+matrix index back to bank name.
+bank_name,matrix_index
+State Bank of India (SBI),0
+HDFC Bank,1
+ICICI Bank,2
+Axis Bank,3
+Kotak Mahindra Bank,4
+AU Small Finance Bank,5
+... (one row per bank, index 0-32)
+Yes Bank,32
+feature_names.txt — Exact Format
+14 lines. One feature name per line. Index = line number (0-based). Used by GNNBankExplainer to label
+importance scores.
+tier1_capital_ratio
+total_capital_ratio
+leverage_ratio
+lcr
+nsfr
+npl_ratio
+cds_spread_bps
+equity_volatility_30d
+interbank_borrowing_ratio
+interbank_exposure_ratio
+network_degree
+eigenvector_centrality
+gsib_score
+capital_buffer
+Appendix F — assets/style.css — Critical Sections
+The full style.css enforces the black Bloomberg theme over Dash's default white. Every section below is required.
+Claude Code must write the complete file — partial CSS will leave white backgrounds visible in some Dash
+components.
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 82
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Global Reset + Background
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, html { background-color: #050508 !important; color: #E6EDF3; }
+body { font-family: "JetBrains Mono", "Fira Code", monospace; }
+.dash-graph { background: #050508 !important; }
+.js-plotly-plot .plotly { background: #050508 !important; }
+Dark Calendar Picker
+.dark-calendar .DateInput_input {
+background: #161B22; color: #E6EDF3;
+border: 1px solid #0057FF; border-radius: 0; }
+.dark-calendar .DayPicker { background: #0d1117 !important; }
+.dark-calendar .CalendarDay__default {
+background: #161B22; color: #E6EDF3; border: 1px solid #21262D; }
+.dark-calendar .CalendarDay__selected {
+background: #0057FF !important; color: #fff; }
+.dark-calendar .CalendarDay__hovered {
+background: #1f2937 !important; }
+.dark-calendar .DayPickerNavigation_button {
+background: #161B22; border: 1px solid #21262D; }
+Alert Overlay — Full Spec
+@keyframes critical-flash {
+0% { background-color: rgba(248,81,73,0.95); }
+25% { background-color: rgba(61,0,0,0.95); }
+50% { background-color: rgba(248,81,73,0.95); }
+75% { background-color: rgba(92,0,0,0.95); }
+100% { background-color: rgba(248,81,73,0.95); }
+}
+.alert-overlay {
+position: fixed; top: 0; left: 0;
+width: 100vw; height: 100vh; z-index: 9999;
+display: flex; align-items: center; justify-content: center;
+animation: critical-flash 1s ease-in-out 10;
+pointer-events: all; }
+.alert-modal {
+background: #0d1117; border: 2px solid #F85149;
+padding: 2rem; max-width: 500px; width: 90%;
+text-align: center; z-index: 10000; }
+Dash DataTable Dark Theme
+.dash-table-container .dash-spreadsheet-container {
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 83
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+background: #0d1117 !important; }
+.dash-table-container td, .dash-table-container th {
+background: #161B22 !important; color: #E6EDF3 !important;
+border: 1px solid #21262D !important; }
+.dash-table-container tr:nth-child(even) td {
+background: #1a1f2e !important; }
+.dash-table-container tr.selected td {
+background: #0057FF22 !important; }
+KPI Cards
+.kpi-card {
+background: #161B22; border: 1px solid #21262D;
+border-top: 3px solid #0057FF; padding: 1rem;
+flex: 1; min-width: 150px; }
+.kpi-value { font-size: 1.8rem; font-weight: bold; color: #00C2FF; }
+.kpi-label { font-size: 0.75rem; color: #8B949E; text-transform: uppercase; }
+.kpi-critical .kpi-value { color: #F85149; }
+.kpi-warning .kpi-value { color: #D29922; }
+.kpi-safe .kpi-value { color: #3FB950; }
+Appendix G — tests/conftest.py — Shared Fixtures
+conftest.py provides shared pytest fixtures used across all 9 test files. Without this file, each test file would need to
+independently set up the same dataframes and mock objects, causing 10x duplication and slow test runs.
+import pytest
+import pandas as pd
+import numpy as np
+import torch
+from unittest.mock import MagicMock, patch
+from src.data.loader import RealDataLoader, BankSnapshot, DayResult
+from src.graph.builder import GraphBuilder
+from src.simulation.contagion import ContagionSimulator
+from src.gnn.model import FinancialGCN
+BANKS_33 = [
+"State Bank of India (SBI)", "HDFC Bank", "ICICI Bank",
+"Axis Bank", "Kotak Mahindra Bank",
+# ... all 33 bank names
+]
+@pytest.fixture(scope="session")
+def sample_df():
+"""Minimal 33-row dataframe for one date — avoids loading 1.2M rows in tests"""
+rows = []
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 84
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+for i, bank in enumerate(BANKS_33):
+rows.append({
+"institution_id": bank, "date": "2020-03-15",
+"bank_type": "core" if i < 5 else "periphery",
+"tier1_capital_ratio": 0.12 - (0.03 if bank == "Yes Bank" else 0),
+"npl_ratio": 0.25 if bank == "Yes Bank" else 0.06,
+"vulnerability_label_injected": 0.92 if i < 5 else 0.5,
+"distress_event_injected": 1 if bank == "Yes Bank" else 0,
+"total_assets_usd_bn": 700 - i * 20,
+"cds_spread_bps": 450 if bank == "Yes Bank" else 120,
+"interbank_exposure_ratio": 0.15,
+"interbank_borrowing_ratio": 0.12,
+# ... all 28 columns with sensible defaults
+})
+return pd.DataFrame(rows)
+@pytest.fixture(scope="session")
+def sample_graph():
+"""Minimal PyG graph — 33 nodes, 14 features"""
+x = torch.randn(33, 14)
+# Core-core edges (bidirectional)
+edge_index = torch.tensor([[0,1,1,2,2,3,3,4,4,0],
+[1,0,2,1,3,2,4,3,0,4]], dtype=torch.long)
+from torch_geometric.data import Data
+return Data(x=x, edge_index=edge_index)
+@pytest.fixture
+def mock_yfinance():
+"""Mock yfinance Ticker to avoid real HTTP calls in tests"""
+with patch("yfinance.Ticker") as mock_ticker:
+mock_hist = pd.DataFrame({
+"Close": [100.0, 98.5, 97.0, 95.0, 94.0],
+"Volume": [1e6, 1.2e6, 0.9e6, 2.1e6, 1.8e6]
+})
+mock_ticker.return_value.history.return_value = mock_hist
+yield mock_ticker
+@pytest.fixture
+def mock_ollama_unavailable():
+"""Simulates Ollama server being offline"""
+with patch("src.reports.llm_client.OllamaClient.is_available",
+return_value=False):
+yield
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 85
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+Appendix H — Runtime Directory Initialization
+Several directories and files are created at runtime by main.py and do not exist in the GitHub repo (they are
+gitignored). main.py must call os.makedirs() for all of them at the very start, before any module tries to write to
+them. Add this block as the FIRST thing in main.py, before any imports of src modules:
+import os
+# Create all runtime directories
+RUNTIME_DIRS = [
+"data/raw",
+"data/security",
+"reports/exports",
+]
+for d in RUNTIME_DIRS:
+os.makedirs(d, exist_ok=True)
+print("[OK] Runtime directories verified")
+Appendix D — Final Submission Checklist — 35 Points
+#
+Check Item
+Verification
+Owner
+Do
+ne
+1
+Both CSV files in data/raw/
+ls data/raw/data_part*.csv
+P1
+[ ]
+2
+python main.py runs clean — all [OK]
+lines
+Run python main.py
+P1
+[ ]
+3
+banks_daily_data.csv = 1,205,490
+rows
+df.shape[0] == 1205490
+P1
+[ ]
+4
+COVID spike > 0.85 in injected labels
+df[date==2020-03-15][vuln_injected].
+mean() > 0.85
+P1
+[ ]
+5
+sri_series.csv = 3653 rows, COVID
+SRI > 0.85
+pd.read_csv(sri_series.csv).query("da
+te=='2020-03-15'")["sri"].values[0] >
+0.85
+P1
+[ ]
+6
+graph.pt has 33 nodes, 14 features
+graph.x.shape == [33,14]
+P1
+[ ]
+7
+node_positions.json has 33 entries
+len(json.load(open(node_positions.jso
+n))) == 33
+P1
+[ ]
+8
+20 graph + 20 loader tests pass
+pytest tests/test_graph.py
+tests/test_loader.py -v
+P1
+[ ]
+9
+Login works — all 3 roles visible
+Manual browser test with RBI, SBI,
+Yes Bank
+P1
+[ ]
+10
+Lockout after 5 failed attempts
+pytest tests/test_security.py
+P1
+[ ]
+11
+.env and users.db NOT in GitHub
+git status — neither file listed
+P1
+[ ]
+12
+SQLite WAL mode active on all DBs
+sqlite3 data/security/users.db
+"PRAGMA journal_mode"
+P1
+[ ]
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 86
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+#
+Check Item
+Verification
+Owner
+Do
+ne
+13
+gnn_labels.csv: Yes Bank
+vulnerable=1
+grep "Yes Bank"
+data/raw/gnn_labels.csv | grep ",1,"
+P2
+[ ]
+14
+10 simulation tests pass
+pytest tests/test_simulation.py -v
+P2
+[ ]
+15
+Yes Bank shock cascades to
+RBL+IndusInd
+Manual shock simulation run
+P2
+[ ]
+16
+mc_results.csv has 1000+ rows
+wc -l data/raw/mc_results.csv
+P3
+[ ]
+17
+SRI_CI key in
+systemic_risk_metrics.json
+python -c "import json;
+print(json.load(open(...))['SRI_CI'])"
+P3
+[ ]
+18
+10 Monte Carlo tests pass
+pytest tests/test_montecarlo.py -v
+P3
+[ ]
+19
+GNN AUC >= 0.80
+main.py prints AUC: 0.8X+
+P4
+[ ]
+20
+gnn_model.pt exists after main.py
+ls -lh data/raw/gnn_model.pt
+P4
+[ ]
+21
+explain_bank("Yes Bank") =
+CRITICAL
+GNNBankExplainer result check
+P4
+[ ]
+22
+EWS fires ELEVATED before
+2020-03-15
+replay.seek("2020-02-14").ews_level
+== "ELEVATED"
+P4
+[ ]
+23
+app.py guard exits cleanly if files
+missing
+Rename gnn_model.pt, run app.py —
+should show clear error
+P4
+[ ]
+24
+Dashboard opens at localhost:8050
+python dashboard/app.py — browser
+opens
+P4
+[ ]
+25
+BLACK theme confirmed (#050508
+background)
+Browser DevTools — inspect body
+background
+P4
+[ ]
+26
+Calendar date picker jumps correctly
+Select 2020-03-15 — all panels
+update
+P4
+[ ]
+27
+3D network: node click highlights
+chain
+Click HDFC node — others dim, chain
+shows
+P4
+[ ]
+28
+Shock simulation with cascade table
+Run Yes Bank 85% Liquidity Crisis —
+table shows steps
+P4
+[ ]
+29
+Shock animation plays step by step
+Check "Animate Steps" — nodes
+appear one step at a time
+P4
+[ ]
+30
+LLM report generates (Ollama or
+template)
+Click Generate Report — output
+appears < 60 sec
+P4
+[ ]
+31
+PDF export downloads with correct
+content
+Click Export PDF — file downloads,
+opens correctly
+P4
+[ ]
+32
+Live Mode toggle shows NSE stock
+data
+Toggle to Live — market status badge
+appears
+P4
+[ ]
+33
+Contradiction panel shows 2024
+analog
+In Live Mode — right panel shows
+"2024 analog" label
+P4
+[ ]
+34
+Multi-screen alert works on LAN
+3 laptops — RBI force alert — Yes
+Bank screen goes red
+P4
+[ ]
+FINANCIAL CONTAGION MONITOR  |  33 INDIAN BANKS  |  AIP67 MSRIT
+MASTER ARCHITECTURE PLAN  |  CONFIDENTIAL
+M.S. Ramaiah Institute of Technology  |  Dept. of AI & ML  |  2026
+Page 87
+NATIONAL PROJECT — ALL RIGHTS RESERVED
+#
+Check Item
+Verification
+Owner
+Do
+ne
+35
+All 110 tests pass
+pytest tests/ -v — 110 passed, 0 failed
+ALL
+[ ]
+35/35 checked = Nationally deployable financial intelligence platform.
+Submit with absolute confidence.
+M.S. Ramaiah Institute of Technology · AIP67 · 2026
+Financial Contagion Monitor · Master Architecture Plan · v4.0 FINAL
